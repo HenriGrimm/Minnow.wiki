@@ -1,0 +1,99 @@
+# Minnow wiki
+
+- [Home](Home)
+- [Roadmap](Roadmap)
+
+**Extensions**
+- [Agent packs](Agent-Packs)
+- [Native tool plugin authoring](Plugins-Tool-Authoring)
+
+**Developer reference**
+- [Minnow — project context](Developer-Reference)
+
+**Contributing**
+- [Accessibility and keyboard-first audit](Contributor-Accessibility-Audit)
+- [Minnow apps](Contributor-Apps-And-Routes)
+- [Architecture overview](Contributor-Architecture)
+- [Command reference](Contributor-Commands)
+- [LAN companion](Contributor-Lan-Companion)
+- [Orchestrate board testing](Contributor-Orchestrate-Board-Testing)
+- [Contributing to Minnow](Contributor)
+- [Setup from source](Contributor-Setup-From-Source)
+
+**Design system**
+- [CSS file map](Design-System-Css-Map)
+- [Layout shell](Design-System-Layout-Shell)
+- [UI primitives](Design-System-Primitives)
+- [Minnow design system (current state)](Design-System)
+- [Minnow Shell](Design-System-Shell)
+- [Themes](Design-System-Themes)
+- [Design tokens](Design-System-Tokens)
+
+**Guides**
+- [Accessibility and keyboard-first audit](Guides-Accessibility-Audit)
+- [Minnow apps](Guides-Apps)
+- [Architecture overview](Guides-Architecture)
+- [Command reference](Guides-Commands)
+- [Configuration & storage](Guides-Configuration)
+- [Keyboard shortcuts](Guides-Keyboard-Shortcuts)
+- [LAN companion](Guides-Lan-Companion)
+- [Orchestrate board testing](Guides-Orchestrate-Board-Testing)
+- [Minnow guides](Guides)
+- [Release E2E testing guide](Guides-Release-E2e-Testing)
+- [Setup guide](Guides-Setup)
+- [Troubleshooting](Guides-Troubleshooting)
+- [Minnow wiki](Guides-Wiki)
+
+**Maintainers**
+- [macOS release signing & notarization](Maintainer-Macos-Signing)
+- [Prompt ownership matrix (MIN-379)](Maintainer-Prompt-Ownership-Matrix)
+- [Releasing Minnow](Maintainer-Releasing)
+- [Settings reference](Maintainer-Settings-Reference)
+- [GitHub Wiki publishing](Maintainer-Wiki-Publishing)
+
+**Apps**
+- [Brain](Manual-Apps-Brain)
+- [Code](Manual-Apps-Code)
+- [Issues](Manual-Apps-Issues)
+- [Models](Manual-Apps-Models)
+- [Apps overview](Manual-Apps-Overview)
+- [Research](Manual-Apps-Research)
+- [Scheduler](Manual-Apps-Scheduler)
+- [Settings](Manual-Apps-Settings)
+
+**Chat**
+- [Working in chat](Manual-Chat-Chatting)
+- [Skills and slash commands](Manual-Chat-Skills-And-Commands)
+
+**Core concepts**
+- [Context, memory, and rules](Manual-Concepts-Context-And-Memory)
+- [How Minnow works](Manual-Concepts-How-Minnow-Works)
+- [Modes](Manual-Concepts-Modes)
+- [Tools and permissions](Manual-Concepts-Tools-And-Permissions)
+
+**Extend Minnow**
+- [Use Minnow from another device](Manual-Extend-Companion)
+- [Integrations](Manual-Extend-Integrations)
+- [Voice](Manual-Extend-Voice)
+
+**Get started**
+- [Connect a model](Manual-Get-Started-Connect-A-Model)
+- [Your first chat](Manual-Get-Started-First-Chat)
+- [Install and first launch](Manual-Get-Started-Install)
+
+**Orchestrate**
+- [Agents, sub-agents, and packs](Manual-Orchestrate-Agents)
+- [Orchestrate boards](Manual-Orchestrate-Boards)
+- [Super Plan](Manual-Orchestrate-Super-Plan)
+
+**Overview**
+- [Minnow manual](User-Manual)
+
+**Reference**
+- [Where your data lives](Manual-Reference-Configuration)
+- [Glossary](Manual-Reference-Glossary)
+- [Keyboard shortcuts](Manual-Reference-Keyboard-Shortcuts)
+- [Privacy and security](Manual-Reference-Privacy-And-Security)
+- [Roadmap](Manual-Reference-Roadmap)
+- [Troubleshooting](Manual-Reference-Troubleshooting)
+- [Wiki and Brain](Manual-Reference-Wiki-And-Brain)

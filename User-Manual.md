@@ -1,0 +1,80 @@
+# Minnow manual
+
+Minnow is a local-first AI workspace that runs on your own computer. It talks to models you host yourself — LM Studio, Ollama, `llama-server`, or any OpenAI-compatible endpoint — and it can also talk to cloud APIs if you give it a key. Either way, your chats, notes, files, and credentials stay in a folder on your disk. Nothing is uploaded to Minnow's authors, and there is no telemetry.
+
+What you get is not a chat box. It is a desktop with eight apps: a full code workspace with an editor, terminal and git; a deep-research agent; a personal knowledge wiki the model can read and write; an issue tracker; a job scheduler; and a model manager that can download and serve weights for you. A chat assistant sits underneath all of it and can drive most of it with tools.
+
+This manual covers the packaged desktop app you install from GitHub Releases. If you build from source, everything here still applies, plus the developer setup notes in the [GitHub Wiki](https://github.com/HenriGrimm/Minnow/wiki).
+
+## Start here
+
+If you have five minutes, do these three things in order:
+
+1. [Install Minnow](Manual-Get-Started-Install) and let it open.
+2. [Connect a model](Manual-Get-Started-Connect-A-Model) — without one, the model picker stays empty and nothing can answer you.
+3. [Send your first chat](Manual-Get-Started-First-Chat) and approve your first tool call.
+
+After that, [How Minnow works](Manual-Concepts-How-Minnow-Works) is the page that makes the rest of the product make sense.
+
+## Finding help while you work
+
+The **?** button in the menubar opens this manual inside Minnow. Press **Ctrl+K** / **Cmd+K** while it is open to jump to search. Pages match the version you have installed.
+
+Chat can also read this manual. In **General** mode (and during first-run onboarding) the assistant has three read-only tools — `minnow_docs_search`, `minnow_docs_read`, `minnow_docs_list` — so you can ask "how do I point Minnow at Ollama?" and get an answer with a page citation instead of a guess.
+
+Press **?** anywhere outside a text field for the keyboard shortcut sheet.
+
+**Brain is not this manual.** Brain is your own wiki, and you can edit it. This manual ships with the build and is read-only. See [Wiki and Brain](Manual-Reference-Wiki-And-Brain) if the two get confused.
+
+## Everything in this manual
+
+### Get started
+
+- [Install and first launch](Manual-Get-Started-Install) — installers, SmartScreen, updates, the system tray
+- [Connect a model](Manual-Get-Started-Connect-A-Model) — LM Studio, Ollama, local serve, cloud APIs, routing
+- [Your first chat](Manual-Get-Started-First-Chat) — the desktop, the composer, approving a tool
+
+### Core concepts
+
+- [How Minnow works](Manual-Concepts-How-Minnow-Works) — the shell, the tool server, what is local, what is not
+- [Modes](Manual-Concepts-Modes) — what General, Build, Plan and Debug actually change
+- [Tools and permissions](Manual-Concepts-Tools-And-Permissions) — the approval strip, Off/Ask/Full, the workspace boundary
+- [Context, memory, and rules](Manual-Concepts-Context-And-Memory) — the context ring, Brain memory, standing rules
+
+### Chat
+
+- [Working in chat](Manual-Chat-Chatting) — attachments, dictation, queueing, steering, stopping, undo, branches
+- [Skills and slash commands](Manual-Chat-Skills-And-Commands) — `/` skills, the Skills Library, `/goal`, `/loop`
+
+### Apps
+
+- [Apps overview](Manual-Apps-Overview) — the eight apps and how each one opens
+- [Code](Manual-Apps-Code) — editor, terminal, git, dev servers, preview
+- [Research](Manual-Apps-Research) — multi-round web and codebase research with a saved library
+- [Brain](Manual-Apps-Brain) — your wiki, memories, ingest, and code index
+- [Models](Manual-Apps-Models) — downloads, local serving, providers, routing, sampler, usage
+- [Issues](Manual-Apps-Issues) — list, board, agent triage
+- [Scheduler](Manual-Apps-Scheduler) — interval and cron jobs
+- [Settings](Manual-Apps-Settings) — the full map of every settings section
+
+### Orchestrate
+
+- [Orchestrate boards](Manual-Orchestrate-Boards) — turn a plan into a kanban board that agents work through
+- [Super Plan](Manual-Orchestrate-Super-Plan) — the interview-to-spec planning pipeline
+- [Agents, sub-agents, and packs](Manual-Orchestrate-Agents) — work agents, delegation, autopilot, watchdog
+
+### Extend Minnow
+
+- [Integrations](Manual-Extend-Integrations) — MCP servers, language servers, browser automation, webhooks, search
+- [Voice](Manual-Extend-Voice) — dictation and spoken replies
+- [Use Minnow from another device](Manual-Extend-Companion) — the LAN companion
+
+### Reference
+
+- [Keyboard shortcuts](Manual-Reference-Keyboard-Shortcuts)
+- [Where your data lives](Manual-Reference-Configuration) — Minnow home, what to back up, `MINNOW_HOME`
+- [Privacy and security](Manual-Reference-Privacy-And-Security) — what leaves your machine, and what stops it
+- [Troubleshooting](Manual-Reference-Troubleshooting)
+- [Glossary](Manual-Reference-Glossary)
+- [Wiki and Brain](Manual-Reference-Wiki-And-Brain)
+- [Roadmap](Manual-Reference-Roadmap)

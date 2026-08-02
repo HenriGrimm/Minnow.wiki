@@ -1,0 +1,84 @@
+# UI primitives
+
+Reusable patterns implemented as **CSS classes** + **DOM factories** (not a shared component package). Prefer these over one-off styles.
+
+## Buttons
+
+| Class | Size | File | Behavior |
+|-------|------|------|----------|
+| `.icon-btn` | 40×40 | [`topbar.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/topbar.css) | Transparent + 1px border; fine-pointer hover inverts to accent fill |
+| `.send-btn` | 44×44 | [`input.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/input.css) | Primary send/stop; accent fill, `--radius-md` |
+| `.input-inset-btn` | inset | [`input.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/input.css) | Attach, voice inside composer |
+| `.chat-new-wide` / `.chat-new-compact` | — | [`sidebar.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/sidebar.css) | Outlined new-chat CTA |
+| `.settings-action-btn` | — | [`settings-controls.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/settings-controls.css) | Ghost; `--primary` and `--mn-danger` variants |
+
+**States:** default, hover (`(hover: hover) and (pointer: fine)`), `:focus-visible` (2px `--mn-focus-ring`), `:disabled` (reduced opacity), active scale on send.
+
+## Chips and badges
+
+| Class | File | Use |
+|-------|------|-----|
+| `.stat-chip` + `.c` `.g` `.y` `.r` | [`messages.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/messages.css) | Per-message inference metrics (9px uppercase mono) |
+| `.stats-cell` semantic classes | [`stats.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/stats.css) | Desktop metrics strip |
+
+Semantic chip letters: **c** = accent, **g** = success, **y** = warning, **r** = danger.
+
+## Inputs and forms
+
+| Class / factory | File | Use |
+|-----------------|------|-----|
+| `#msgInput`, `.input-bar` | [`input.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/input.css) | Chat composer |
+| `.settings-input`, `.settings-select`, `.settings-textarea` | [`settings-controls.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/settings-controls.css) | Settings fields |
+| `.settings-row` | [`settings-controls.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/settings-controls.ts) | Label + control row |
+| `.settings-segment` | [`settings-controls.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/settings-controls.css) | Segmented control |
+| `.settings-toggle-row` | [`settings-controls.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/settings-controls.css) | Boolean toggle |
+
+**Focus:** border `--mn-accent`; `caret-color: var(--mn-fg)` on text inputs (MIN-168).
+
+## Message surfaces
+
+| Class | File | Use |
+|-------|------|-----|
+| User bubble | [`messages.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/messages.css) | `background: var(--mn-accent-soft)` |
+| Assistant bubble | [`messages.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/messages.css) | `--mn-bg` + 1px `--mn-border`, squared corner toward speaker |
+| `.tool-call-*` | [`messages.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/messages.css) | Tool invocation blocks |
+| `.thought-*` | [`thoughts.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/thoughts.css) | Extended thinking UI |
+
+## Navigation rows
+
+| Class | File | Use |
+|-------|------|-----|
+| `.chat-item-row` | [`sidebar.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/sidebar.css) | Session list; hover `--mn-surface-elevated`, active accent border |
+| `.chat-item-dot` | [`sidebar.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/sidebar.css) | Streaming / error status dot |
+
+## Feedback
+
+| Class | File | Use |
+|-------|------|-----|
+| `.mn-toast` + `--success` / `--error` | [`toast.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/toast.css) | Ephemeral notifications ([`toast.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/toast.ts)) |
+| `.memory-saved-toast` | [`memory-saved-toast.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/memory-saved-toast.css) | Queued memory confirmation with reject/open actions and expiry progress ([`memory-saved-toast.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/memory-saved-toast.ts)) |
+| `.visually-hidden` | [`global.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/global.css) | Screen-reader-only |
+| `.icon-svg` | [`global.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/global.css) | 18px stroke icons |
+
+## Settings DOM factories
+
+[`settings-controls.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/settings-controls.ts) builds:
+
+- `createSettingsRow()` — label + control column
+- `createSettingsSelect()`, `createSettingsInput()`, `createSettingsTextarea()`
+- `createSettingsSegment()`, `createSettingsToggleRow()`
+- `createSettingsGroup()` — bordered group with title
+
+Used across Settings, Compare, Scheduler, and other settings-like surfaces.
+
+## Mode icons
+
+`.mode-mask-icon` in [`mode-icons.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/mode-icons.css) — CSS mask icons tinted with `--mn-fg` / accent per operating mode.
+
+## Extraction candidates (not yet shared)
+
+These repeat 2× but differ in context; do **not** extract until a third identical use appears:
+
+- App-specific page headers (Research, Brain, Email)
+- Orchestrate board card chrome (domain-specific layout)
+- Benchmark chart legends (data-viz specific)
