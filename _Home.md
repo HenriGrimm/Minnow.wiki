@@ -36,6 +36,7 @@ In-app help: menubar **?** → `#/wiki` ( **`documentation/manual/`** plus roadm
 |-----|--------------|
 | [Maintainer index](https://github.com/HenriGrimm/Minnow/blob/main/documentation/maintainer/) | Release, signing, wiki publishing, settings inventory. |
 | [Releasing](Maintainer-Releasing) | Versioning, packaging, auto-update feed. |
+| [Release notes](https://github.com/HenriGrimm/Minnow/blob/main/documentation/releases/) | Per-version notes for GitHub (`v0.0.1.md`, `v0.0.2.md`, …). |
 | [macOS signing](Maintainer-Macos-Signing) | Notarization and entitlements. |
 | [Wiki publishing](Maintainer-Wiki-Publishing) | GitHub Wiki staging from `documentation/`. |
 | [Settings reference](Maintainer-Settings-Reference) | Exhaustive settings and env inventory. |
