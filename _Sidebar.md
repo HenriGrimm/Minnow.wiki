@@ -8,7 +8,7 @@
 - [Native tool plugin authoring](Plugins-Tool-Authoring)
 
 **Developer reference**
-- [Minnow — project context](Developer-Reference)
+- [Minnow � project context](Developer-Reference)
 
 **Contributing**
 - [Accessibility and keyboard-first audit](Contributor-Accessibility-Audit)
