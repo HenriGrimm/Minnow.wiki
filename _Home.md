@@ -10,8 +10,8 @@ In-app help: menubar **?** → `#/wiki` ( **`documentation/manual/`** plus roadm
 
 | Doc | What's in it |
 |-----|--------------|
-| [Minnow manual](User-Manual) | Install, chat, apps, shortcuts, data, troubleshooting (canonical for users). |
-| [Roadmap](Roadmap) | Shipped capabilities, active direction, release-gated areas (also in-app). |
+| [Minnow manual](User-Manual) | Install, Code, chat, shortcuts, data, troubleshooting (canonical for users, describes what ships today). |
+| [Roadmap](Roadmap) | Active direction and what is still being built (also in-app). |
 | [Guides index](Guides) | Redirect stubs for stable GitHub links → manual or contributor. |
 
 ## Building & contributing
