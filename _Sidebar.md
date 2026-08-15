@@ -37,6 +37,7 @@
 - [Configuration & storage](Guides-Configuration)
 - [Keyboard shortcuts](Guides-Keyboard-Shortcuts)
 - [LAN companion](Guides-Lan-Companion)
+- [Model bench: Flip Match v1](Guides-Model-Bench-Flip-Match-V1)
 - [Orchestrate board testing](Guides-Orchestrate-Board-Testing)
 - [Minnow guides](Guides)
 - [Release E2E testing guide](Guides-Release-E2e-Testing)
