@@ -37,10 +37,11 @@ Primary chrome shared across Chat and Code workspace views.
 
 ## Composer
 
-- **CSS:** [`input.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/input.css), [`composer-controls.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/composer-controls.css), [`composer-model-trigger.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/composer-model-trigger.css), [`mode-selector.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/mode-selector.css), [`context-usage.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/context-usage.css)
-- **Logic:** [`input.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/input.ts), [`composer-send.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/composer-send.ts), [`mode-selector.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/mode-selector.ts), [`context-usage-ring.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/context-usage-ring.ts)
+- **CSS:** [`input.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/input.css), [`composer-controls.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/composer-controls.css), [`composer-overflow.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/composer-overflow.css), [`composer-model-trigger.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/composer-model-trigger.css), [`mode-selector.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/mode-selector.css), [`context-usage.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/context-usage.css)
+- **Logic:** [`input.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/input.ts), [`composer-send.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/composer-send.ts), [`mode-selector.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/mode-selector.ts), [`composer-compact.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/composer-compact.ts), [`context-usage-ring.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/context-usage-ring.ts)
 - **Input:** `#msgInput` min-height 44px; 16px font at ≤600px (iOS zoom guard)
 - **Context ring:** SVG ring beside send showing context fill
+- **Compact:** `#composerControls` under 880px (hysteresis leave 920px) shows mode dropdown + context wheel + model + overflow cog; extras park in the cog sheet
 
 ## Stats strip
 
