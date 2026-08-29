@@ -94,6 +94,6 @@ If replies arrive empty or garbled, the endpoint is probably not speaking standa
 
 ## Related
 
-- [Models app](Manual-Apps-Models) — the full tour of all nine sections
+- [Models app](Manual-Apps-Models) — the full tour of all ten sections
 - [Voice](Manual-Extend-Voice) — speech-to-text and text-to-speech models
 - [Troubleshooting](Manual-Reference-Troubleshooting)
