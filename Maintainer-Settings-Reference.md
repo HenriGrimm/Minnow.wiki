@@ -119,7 +119,7 @@ Stored primarily in browser `localStorage` (custom token overrides may sync via 
 | Theme mode | `dark`, `light` per family |
 | Follow system | Match OS dark/light |
 | Desktop wallpaper | Minnow wallpaper image |
-| Fonts | UI font + mono font stacks |
+| Fonts | UI + mono presets from a Google Fonts catalog (lazy-loaded) plus uploads |
 | Custom colors | Per-token `--mn-*` overrides |
 
 ---
@@ -232,11 +232,11 @@ See [`src/config/voice-meta.ts`](https://github.com/HenriGrimm/Minnow/blob/main/
 
 Settings UI: **Agents → Rules** — grouped list with per-rule enable switches; add/edit via anchored popover; **Delete group** on extra empty groups ([`src/ui/settings-rules.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/settings-rules.ts), [`src/ui/settings-rules-popover.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/settings-rules-popover.ts), [`removeUserRuleGroup`](https://github.com/HenriGrimm/Minnow/blob/main/src/config/user-rules.ts)). A group that still has rules cannot be deleted (message includes the count) so rules are never dropped or remapped. Enabled rules compose into a second system message on parent chat send ([`src/config/user-rules.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/config/user-rules.ts)). Legacy v1 `{ text }` blobs migrate automatically.
 
-### Modes (9)
+### Modes (7 live + persist remaps)
 
 Composer strip: `general` · `build` · `plan` · `debug`
 
-Entered elsewhere: `orchestrate` (hub) · `super-plan` (Plan sub-menu) · `desktop` (Minnow chat) · `email` (assistant dock, ships with the hidden Email app) · `onboarding` (first run). `reef` was removed in MIN-473.
+Entered elsewhere: `orchestrate` (hub) · `super-plan` (Plan sub-menu) · `onboarding` (first run). Persisted `desktop` and `email` remap to `general`. `reef` was removed in MIN-473.
 
 | Per-mode | Notes |
 |----------|-------|
@@ -289,7 +289,7 @@ Drop-in work agent bundles under `~/.minnow/agent-packs/<pack-id>/` (`manifest.j
 
 Stall, heartbeat, and loop detection are **not** here — see [Watchdog](#watchdog-configjson--chat-sub-agentsjson).
 
-**Types (8):** `generalPurpose`, `explore`, `researcher`, `shell`, `explorer`, `debugger`, `bug-planner`, `plan-reviewer`
+**Types (11):** `generalPurpose`, `explore`, `researcher`, `shell`, `explorer`, `debugger`, `bug-planner`, `issue-writer`, `plan-reviewer`, `pr-reviewer`, `plan-repairer`
 
 Per type: enabled, max concurrent, timeout, max input tokens, context policy, summary schema, allowed/denied tools, sampler, thinking, provider/model.
 
@@ -299,7 +299,7 @@ Per type: enabled, max concurrent, timeout, max input tokens, context policy, su
 |-------|----------|
 | Board defaults | Execution mode (`manual`/`sequential`/`auto`/`afk`), isolation (`auto`/`off`/`per-task`/`per-wave`), max concurrent tasks |
 | Test & build retries | Per-task test/build attempts, final test attempts, continue smart-route (`off`/`conservative`/`aggressive`) |
-| Heartbeat & stall | Moved to **Watchdog → Agent supervision** (the legacy `autopilot.heartbeatIntervalMs` / `progressStallMs` / `heartbeatDeadMs` keys are still read as a fallback, never written) |
+| Heartbeat & stall | Removed in P8-G. Leftover `autopilot.heartbeatIntervalMs` / `progressStallMs` / `heartbeatDeadMs` keys are stripped on save and are not read |
 | Planner model fallback | Provider + model |
 | Self-heal & provisioning | Max self-heal rounds, infra provision timeout, auto-provision infra, auto-restart stalled tasks, guard `cd` outside worktree |
 
@@ -318,18 +318,9 @@ Settings → **Agents → Watchdog**.
 
 Idle timeout resets when new tokens arrive; applies to the next generation without restart. Either limit may be set to `0` to disable it.
 
-**Agent supervision** (`sub-agents.json`) — one policy covering sub-agents *and* orchestrate task chats. Both write the same `heartbeatConfig` singleton in `agents/controller/wrapper`, so they must resolve from one store; `config/supervision-thresholds.ts` is that resolver.
+**Sub-agent recovery** is journal reconcile, not a heartbeat/stall watchdog. `heartbeatIntervalMs`, `heartbeatDeadMs`, `progressStallMs`, and `duplicateToolCallThreshold` were removed from `sub-agents.json`. Wall-clock for one attempt is `defaultTimeoutMs` / per-type `timeoutMs` (P8-D `limits.wallClockMs`). Crash/timeout retry is the policy table.
 
-| Setting | Key | Default |
-|---------|-----|-------|
-| Stall timeout | `progressStallMs` | 300 s (`0` = off) |
-| Unresponsive after | `heartbeatDeadMs` | 90 s (`0` = off) |
-| Heartbeat interval | `heartbeatIntervalMs` | 10 s (`0` = off) |
-| Repeated tool limit | `duplicateToolCallThreshold` | 25 (`0` = off) |
-
-Progress is bumped by streamed messages, live activity, and tool calls — a model that reasons for longer than the stall timeout in one non-streaming completion trips it. Repeated-tool detection uses a sliding window (`4x` the threshold, min 12 recent calls), so identical calls spread across a long run are ignored.
-
-On a trip: read-only agent types are restarted from scratch (tier 1) until `autopilot.selfHealMaxRounds` dispatches are used; write-capable types go straight to blocked (tier 2), except on running AFK/auto boards where they are re-dispatched under the same cap.
+Existing `~/.minnow/runs/registry/` files are **left in place** and never imported into the journal (no last-write-wins). The journal at `~/.minnow/agents/<parentChatId>/journal.jsonl` is the record. Registry PUT/POST return 410.
 
 ---
 
@@ -370,7 +361,7 @@ Managed **SearXNG** install/start/stop (`~/.minnow/servers/`).
 | Limit tool result size | `toolOutput.enabled` (default on) |
 | Maximum characters per result | `toolOutput.maxChars` (default 128000; clamp 8000–2000000) |
 
-**Per-tool permissions:** each of **106 built-in tools** exposed in a default build (`off` / `ask` / `full`); the full catalog is **114** (eight calendar/email tools are hidden while those apps are release-gated). MCP servers add additional `mcp__…` tools with the same permission model.
+**Per-tool permissions:** each of **105 built-in tools** exposed in a default build (`off` / `ask` / `full`); the full catalog is **112** (seven email tools are hidden while that app is release-gated). MCP servers add additional `mcp__…` tools with the same permission model.
 
 ### Browser (`config.json` → `browser`)
 
@@ -397,9 +388,8 @@ Preview panel automation for `browser_*` tools (Electron desktop shell only).
 | **Brain** | Search, Read page, List pages, Write page, Append log, Ingest source |
 | **LSP** | Get diagnostics, List LSP servers |
 | **Skills** | Load Impeccable context, Run Impeccable |
-| **Calendar/Email** *(hidden)* | Manage calendar, List mail, Search mail, Get thread, Draft reply, Summarize inbox, Generate reply variants, Email action |
 
-> Catalog entries carrying an `appId` are filtered out of both the model's tool list and this page while that app is release-gated or user-disabled (MIN-472). The eight calendar/email tools are hidden in a default build (114 total, 106 exposed).
+No catalog entries carry an `appId`. The catalog is 105 built-in tools, all shipped.
 
 ### Skills (`skills.json`)
 
@@ -568,7 +558,7 @@ Most features require `npm start` for full persistence.
 | `profiles/` | Setup profile bundles |
 | `prompts/` | Prompt overrides |
 | `evals/` | Eval packs + runs |
-| `calendar/`, `email/`, `scheduler.json` | App-specific data |
+| `email/`, `scheduler.json` | App-specific data |
 
 ---
 

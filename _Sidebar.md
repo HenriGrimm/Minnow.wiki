@@ -16,7 +16,7 @@
 - [Architecture overview](Contributor-Architecture)
 - [Command reference](Contributor-Commands)
 - [LAN companion](Contributor-Lan-Companion)
-- [Orchestrate board testing](Contributor-Orchestrate-Board-Testing)
+- [Orchestrator V2 board testing](Contributor-Orchestrate-Board-Testing)
 - [Contributing to Minnow](Contributor)
 - [Setup from source](Contributor-Setup-From-Source)
 

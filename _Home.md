@@ -49,5 +49,5 @@ Inputs to tools and agents — not primary reading:
 - [`plans/`](https://github.com/HenriGrimm/Minnow/blob/main/documentation/plans/) — feature plans (Plan mode writes under `documentation/plans/` in your workspace too).
 - [`schemas/`](https://github.com/HenriGrimm/Minnow/blob/main/documentation/schemas/), [`templates/`](https://github.com/HenriGrimm/Minnow/blob/main/documentation/templates/), [`specs/`](https://github.com/HenriGrimm/Minnow/blob/main/documentation/specs/) — JSON schemas and scaffolding.
 - [`memory/`](https://github.com/HenriGrimm/Minnow/blob/main/documentation/memory/), [`MEMORY.md`](https://github.com/HenriGrimm/Minnow/blob/main/documentation/MEMORY.md) — curated notes for agents on Minnow itself.
-- [`extracts/`](https://github.com/HenriGrimm/Minnow/blob/main/documentation/extracts/), [`archive/`](https://github.com/HenriGrimm/Minnow/blob/main/documentation/archive/) — portable extracts and migration snapshots.
+- [`archive/`](https://github.com/HenriGrimm/Minnow/blob/main/documentation/archive/) — migration snapshots and shipped one-off plans.
 - [`images/`](https://github.com/HenriGrimm/Minnow/blob/main/documentation/images/) — README screenshots.

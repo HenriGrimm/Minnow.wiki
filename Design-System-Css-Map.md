@@ -8,7 +8,7 @@
 |------|--------------|
 | `tokens.css` | Theme engine |
 | `global.css` | App-wide reset, icons, focus |
-| `fonts.css`, `font-presets.css` | Typography loading |
+| (none — Google Fonts inject at runtime) | [`src/appearance/fonts.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/appearance/fonts.ts) |
 | `motion.css` | Shared animations |
 | `theme-transitions.css` | Theme switch guard |
 | `responsive.css` | Breakpoint overrides |
@@ -80,8 +80,6 @@
 | `models-page.css` | Models |
 | `research-page.css`, `research-library-window.css`, `research-activity.css` | Research |
 | `brain-page.css`, `brain-graph.css` | Brain |
-| `email.css` | Email |
-| `calendar.css`, `calendar-window.css` | Calendar |
 | `scheduler-page.css`, `scheduler-side-panel.css`, `scheduler-editor-window.css` | Scheduler |
 | `experts-hub.css`, `experts-summon.css` | Experts |
 | `issues.css` | Issues app (list/board/detail) |

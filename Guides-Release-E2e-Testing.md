@@ -21,7 +21,7 @@ Manual end-to-end checklist for validating Minnow before a release. Use it after
 
 Code, Research, Models, Brain, Issues, Scheduler, Settings — plus composer modes **General**, **Build**, **Plan**, **Debug**, **Super Plan**, and **Orchestrate** (hub). Chat sessions live in **Code** (`#/app/code/chat`).
 
-**Out of scope unless you are flipping a release gate** — Compare, Bench, Experts, Calendar, Email (hidden per MIN-471). A short appendix lists smoke checks if you enable them locally.
+**Out of scope unless you are flipping a release gate** — Compare, Bench, Experts (hidden per MIN-471). A short appendix lists smoke checks if you enable them locally.
 
 **Not a substitute for automation** — this guide exercises the product the way users do. Keep running `npm test` on Windows and Ubuntu before you sign off.
 
@@ -101,7 +101,6 @@ Mark each section **Pass / Fail / Skip (reason)**.
 - [ ] Model pick: menubar chip lists models after refresh
 - [ ] Extras / permissions / memory steps complete without console errors
 - [ ] Finish step opens **Code** (or workspaces picker → Code); chat rail is usable
-- [ ] Skip: Email and Calendar steps (not applicable when apps are hidden)
 
 ### First minute after onboarding
 
@@ -319,7 +318,7 @@ Smoke one skill from each “family”:
 
 ## 9. Orchestrate
 
-**Fast path (no live LLM):** follow [Orchestrate board testing](Guides-Orchestrate-Board-Testing) — fake model + `npm run seed:test-board`.
+**Fast path (no live LLM):** follow [Orchestrate board testing](Contributor-Orchestrate-Board-Testing) — fake model + `POST /api/boards`.
 
 **Release-realistic path:**
 
@@ -456,7 +455,7 @@ minnow run --prompt "Reply with exactly: E2E_OK" --start-server
 | `npm test` | Full unit/integration suite |
 | `npm run test:check-coverage` | No orphan test files |
 | `npm run test:board` | Orchestrate regressions |
-| `npm run board:electron-smoke` | Packaged/Electron orchestrate smoke (release workflow) |
+| `npm run board:scenario-contract` | Catalog + adapter contract (PR + release workflow) |
 | `npm run package` | Production build succeeds |
 
 ---
@@ -482,8 +481,6 @@ Only when `releaseState` is flipped to `released` in `src/os/app-registry.ts`:
 | Compare | Start blind compare; vote; reveal |
 | Bench | Run one benchmark battery |
 | Experts | Open Experts' Lab; one expert chat |
-| Calendar | Create event; ICS export |
-| Email | Add account; sync; triage keyboard `j`/`k` |
 
 ---
 
@@ -494,7 +491,7 @@ Only when `releaseState` is flipped to `released` in `src/os/app-registry.ts`:
 | Rerun onboarding | Settings → General → Run setup again |
 | Fresh `~/.minnow` | Quit Minnow; rename/delete profile folder |
 | Reset sessions only | Backup then remove `sessions/sessions.db` (destructive) |
-| Orchestrate seed board | `npm run seed:test-board` ([board testing guide](Guides-Orchestrate-Board-Testing)) |
+| Orchestrate test board | `POST /api/boards` ([board testing guide](Contributor-Orchestrate-Board-Testing)) |
 
 ---
 

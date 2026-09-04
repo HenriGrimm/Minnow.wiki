@@ -7,7 +7,7 @@ This is the most powerful thing in Minnow and the one that most rewards understa
 ## The shape of it
 
 1. You write a plan (or have [Super Plan](Manual-Orchestrate-Super-Plan) write it) into `documentation/plans/`.
-2. An **orchestrator** reads it and creates a board of tasks, grouped into **waves** by dependency.
+2. An **orchestrator** reads it and creates a board of tasks. **Waves group cards**; start order is each task's **Depends on** list — later waves do not wait automatically.
 3. Each task gets its own chat and its own agent: a **builder** implements it, a **tester** verifies it, a **fixer** repairs failures.
 4. Completed work merges into an integration branch.
 5. A **final integration test** runs across the whole board.
@@ -22,6 +22,10 @@ Open the **Orchestrate** button in the Code sidebar rail. The hub shows your rec
 Choose a plan file and Minnow creates an Orchestrate planner chat, checks the workspace is a git repository (offering to set one up if not), and asks the orchestrator to build the board. While that is happening the folder shows **Setting up**; if you navigate away there is a banner to return.
 
 Plans must live under `documentation/plans/`. Plan mode can write there even though it cannot touch the rest of your repository — that is deliberate, and it is how a planning session hands off to a delivery board.
+
+On a **fresh project**, put scaffold in **Wave 1 alone**. Every later task lists that id under **Depends on**. Boards do not wait for earlier waves.
+
+If the plan does not parse, Boards lists the errors and offers **Repair**. Repair rewrites that file to the required schema (same waves and tasks) and then opens the board.
 
 ## The board
 
@@ -48,18 +52,15 @@ Keyboard: **Tab** moves between cards and header controls, **arrow keys** move a
 
 The most important control on the board. Four stops, least to most autonomous:
 
-| Mode | Behaviour |
-|------|-----------|
-| **Manual** | You start each task yourself |
-| **Sequential** | The orchestrator runs one task at a time |
-| **Auto** | The orchestrator runs tasks concurrently |
-| **AFK** | Fully hands-off until you press Stop or the board finishes |
+| Control | Behaviour |
+|---------|-----------|
+| **Running** | The board starts eligible work up to the concurrency cap, unattended |
+| **Stopped** | Nothing new starts unless you start a task by hand (Manual) |
+| **Concurrency** | How many tasks may start at once. Set to 1 for sequential |
 
-AFK asks for confirmation, because it means what it says: it will not prompt you again. Anything set to **Ask** in your tool permissions will stall a task with nobody there to approve it, so check that before you walk away.
+Running at concurrency 1 is sequential. Running at a higher N is parallel. Stopped plus per-task start is Manual.
 
-Sequential pins concurrency to one task. Auto and AFK use your concurrency setting — three by default.
-
-**Stop** freezes the board and its timer immediately. A board paused by a shutdown or a memory-recovery event is treated as a system pause, not as failure, and resumes rather than quarantining work.
+**Stop** freezes the board immediately. A board paused by a shutdown or a memory-recovery event stays Stopped until you press Start.
 
 ## Worktree isolation
 
@@ -67,14 +68,14 @@ Parallel agents editing one checkout is a recipe for a mess. Isolation gives eac
 
 | Setting | Behaviour |
 |---------|-----------|
-| **Auto** | Derived from execution mode: off for Manual and Sequential, per-task for Auto and AFK |
+| **Auto** | Derived from concurrency: off at 1, per-task above it |
 | **Off** | Everyone shares the workspace |
 | **Per-task** | Every task gets its own worktree |
 | **Per-wave** | One worktree per wave |
 
 With isolation on, Minnow mints an **integration branch** and merges task branches into it as they complete. While board view is active, the file explorer, terminal and source-control panel follow the **integration** worktree, not any one task's — so you are looking at the assembled result. Open a task chat and you see its own checkout.
 
-Leave this on Auto unless you have a reason. Running Auto mode without isolation means several agents writing to the same files at once. For unattended AFK runs, worktree isolation and the shell sandbox (when available) solve different problems — use both when you care about both.
+Leave this on Auto unless you have a reason. Running several tasks without isolation means several agents writing to the same files at once. Worktree isolation and the shell sandbox (when available) solve different problems — use both when you care about both.
 
 ## Model and concurrency
 
@@ -98,15 +99,17 @@ Every board writes a diagnostic log of status changes, verdicts, merges, retries
 
 When every task is complete, a **final integration test** runs across the whole board. It is the check that the parts work together, which per-task tests cannot tell you.
 
-Then the **finish dashboard** replaces the kanban with: elapsed time, tokens spent, files and lines changed, a written summary of what was done and what to do next, and unresolved issues with suggested steps.
+Then the **finish dashboard** replaces the kanban with a written summary of what was done and what to do next, unresolved issues with suggested steps, and git files/lines changed.
 
 Its primary action commits the integration work into your branch, and — depending on what your repository supports — pushes it and opens a pull request. There is a caret for **Commit only** or **Commit + push**. A separate **Clear worktrees** action removes the git worktrees the board created.
+
+If the run failed, **Retry** reopens abandoned and skipped tasks (merged work stays merged) and starts the board again. When every task merged but the final test failed, Retry adds a fix task and re-runs the ladder. Retry is always something you press; the board does not loop on its own.
 
 Toggle back to the kanban at any time from the header.
 
 ## Global defaults
 
-**Settings → Agents → Autopilot** sets the defaults every new board starts with: execution mode, isolation, maximum concurrency, planner model, retries, heartbeat, self-heal rounds, infrastructure provisioning, auto-restart of stalled tasks, and a guard against agents changing directory outside their worktree. Isolation means git worktrees for parallel tasks — not OS host containment.
+**Settings → Agents → Autopilot** sets the defaults every new board starts with: Running or Stopped, isolation, maximum concurrency, planner model, retries, heartbeat, self-heal rounds, infrastructure provisioning, auto-restart of stalled tasks, and a guard against agents changing directory outside their worktree. Isolation means git worktrees for parallel tasks — not OS host containment.
 
 **Settings → Agents → Watchdog** sets the streaming limits — idle timeout and maximum duration — that stop a hung model from stalling a board indefinitely.
 
@@ -118,7 +121,7 @@ Planner and member chats hide the mode selector, and mode changes on them are re
 
 **The plan is the product.** A board executes what the plan says. Vague tasks produce vague work, and no amount of autonomy fixes it. Use [Super Plan](Manual-Orchestrate-Super-Plan) when the idea is not yet sharp.
 
-**Start Manual.** Run one task, read what the agent did, and see whether the plan means what you thought. Then move up to Sequential or Auto.
+**Start Stopped.** Run one task, read what the agent did, and see whether the plan means what you thought. Then press Start, or set concurrency to 1 for sequential.
 
 **Commit before you start.** The board works on branches, but a clean starting point makes everything easier to unwind.
 

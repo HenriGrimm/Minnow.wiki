@@ -15,7 +15,7 @@ Documentation for cloning the repo, running from source, testing, and understand
 
 | Doc | What it covers |
 |-----|----------------|
-| [orchestrate-board-testing.md](Contributor-Orchestrate-Board-Testing) | `test:board`, fake model, seed board, board-log invariants, harness layout |
+| [orchestrate-board-testing.md](Contributor-Orchestrate-Board-Testing) | `test:orchestrator`, fake model, scenario contract, journal suite |
 | [accessibility-audit.md](Contributor-Accessibility-Audit) | Keyboard-first checklist, focus, screen readers, contrast regression |
 | [lan-companion.md](Contributor-Lan-Companion) | LAN pairing, security boundary, companion layout (MIN-393) |
 
