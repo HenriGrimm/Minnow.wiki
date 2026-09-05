@@ -1,6 +1,6 @@
 # Setup from source
 
-Step-by-step guide to run Minnow from a git clone. For a packaged install, use the release artifacts and the user manual under [`../manual/`](https://github.com/HenriGrimm/Minnow/blob/main/documentation/manual/). Short version: [README quick start](https://github.com/HenriGrimm/Minnow/blob/main/README.md#quick-start). Index: [`../README.md`](_Home). Architecture orientation: [architecture.md](Contributor-Architecture). Exhaustive reference: [`../context.md`](Developer-Reference).
+Step-by-step guide to run Minnow from a git clone **for development**. End users should download a packaged build from [Releases](https://github.com/HenriGrimm/Minnow/releases) and follow [Install and first launch](Manual-Get-Started-Install). Index: [`../README.md`](_Home). Architecture orientation: [architecture.md](Contributor-Architecture). Exhaustive reference: [`../context.md`](Developer-Reference).
 
 ## 1. Prerequisites
 
