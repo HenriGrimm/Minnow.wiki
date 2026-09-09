@@ -99,6 +99,8 @@ Minnow/
 
 ## Persistence (`~/.minnow`)
 
+Startup and `/api/config/ping` share `ensureMinnowLayoutInitialized()`: concurrent calls coalesce, successful initialization is cached for the resolved home, and failures remain retryable. `resetMinnowHomeCache()` invalidates it. Regular `ensureMinnowLayout()` callers still repair missing layout files; health probes avoid repeating that filesystem and Brain initialization sweep.
+
 **Override:** `MINNOW_HOME` for tests/CI.
 
 | Platform | Path |
@@ -176,6 +178,10 @@ Middleware registration: [`server/runtime/middlewares.js`](https://github.com/He
 
 ---
 
+## Board report presentation
+
+The end-of-run report (`src/orchestrator/board-report.ts`) is a full-width dashboard over derived board state, not a document: a header bar (board name, verdict, run summary, and the back / rerun / follow-up / commit actions), a strip of stat tiles (merged, abandoned, skipped, runs, git files, git lines, integration pass/fail), a **Needs attention** list, one collapsed row per task, then collapsed **Run notes** and journal. `max-width` is `96rem` and the pane gutter comes from `.ov2__board`. **Needs attention** is triage only — one `.ov2-attention__row` per abandoned/skipped card (and the failed integration check first) carrying the humanized reason, the newest journaled blocker, and a **Reset task** button wired to `BoardReportActions.resetTask` (`commandResetTask`, the same confirm-then-`POST .../reset` path as the kanban); it holds no attempts, patches, or evidence dumps. A **task row** is `id · title · phase badge · N runs · diffstat`, closed; opening it mounts **Runs** (numbered role + outcome badge, journaled blockers, needs, a one-sentence scent with the full write-up behind a closed disclosure, and `testOutput` behind one more) beside **Files**. Files come from `src/orchestrator/report-files.ts`: merged tasks fetch real per-file `additions`/`deletions` from `GET /api/boards/:id/tasks/:taskId/files` (four at a time, cached per board, failures fall back rather than retry) and render GitHub's five-block proportion bar; unmerged tasks show the union of paths their attempts journaled with `countless: true`, so no count is invented. The old per-attempt Changes/Evidence/patch stack is gone — raw patches live in the task-detail overlay, which has real per-file diffs. Each attempt still leads with the **verdict scan** (`src/orchestrator/attempt-scan.ts`, `attempt-report.ts`): humanized abandon/skip reason, journaled blockers/needs/file counts/test-output presence, then the scent; `renderAttemptScan` is now the task-card Work list only. `report-evidence.ts` renders evidence as text-safe labeled fields, compact file-path lists, status badges, and lazy native disclosures (patches omit raw `originalLength`) — it now serves saved-report JSON fences, which keep their structured presentation and an expandable raw view without changing report storage or exports. **Run notes** (`src/orchestrator/report-notes.ts`) parses the saved end-of-run markdown into the same section vocabulary as the dashboard (Summary, Shipped, abandoned task cards with labeled evidence fields, and so on) instead of dumping raw `#`/`##` headings into the card; unstructured or legacy prose still falls back to `ov2-spec__prose` plus JSON-fence evidence.
+
 ## Client bootstrap
 
 [`src/main.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/main.ts):
@@ -191,6 +197,8 @@ Middleware registration: [`server/runtime/middlewares.js`](https://github.com/He
 
 ## Chat, sessions, and streaming
 
+**Reloaded workspace picker:** A late workspace choice only holds the loading cover when a boot handoff is actually pending. After reload, the picker closes through the already-initialized workspace-switch path so Code cannot remain hidden behind a completed boot cover.
+
 ### Message types (`chat.history`)
 
 | Role | Shape | Notes |
@@ -203,6 +211,8 @@ Wire format may use multimodal `ContentPart[]` for VLMs; built in [`src/chat/bui
 
 ### Multi-chat
 
+**Turn ownership:** `runChatTurn` claims per-chat setup, streaming state, and its abort controller before awaiting history hydration. Background continuations use the same ownership and Stop path. The return value reports whether the turn was accepted; queued follow-ups are restored if a competing turn wins setup or continuation loading fails. Fork, truncation, and explicit Stop checks target the requested chat, including its setup phase.
+
 - Persisted in `sessions/sessions.db` (SQLite); legacy `sessions/state.json` is imported once on upgrade (see canonical session store above). Schema version in [`src/types.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/types.ts).
 - Each chat has `workspacePath`; sidebar lists current workspace (+ Unassigned legacy).
 - **Workspace pick / switch** ([`onWorkspaceChanged`](https://github.com/HenriGrimm/Minnow/blob/main/src/state/sessions.ts), [`applyWorkspaceScopedSession`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/sidebar.ts)): dismisses any open Orchestrate board view and starts a **new empty General chat** for that folder (does not restore `lastActiveChatIdByWorkspace` or the last planner/board session). Foregrounding Code from another app still uses `lastActiveChatIdByWorkspace` via [`restoreCodeSessionOnForeground`](https://github.com/HenriGrimm/Minnow/blob/main/src/os/code-launch.ts).
@@ -214,6 +224,8 @@ Wire format may use multimodal `ContentPart[]` for VLMs; built in [`src/chat/bui
 - **Removed-app session migrate:** stored `Chat.appScope` `'calendar'` / `'email'` is dropped on load (those chats become ordinary Code chats). `lastActiveChatIdByApp.calendar` / `.email` keys are omitted. Persisted `modeId` `'desktop'` / `'email'` remaps to **General** via [`normalizeModeId`](https://github.com/HenriGrimm/Minnow/blob/main/src/chat/modes/types.ts) (`ModeId` still lists both so old transcripts type-check).
 
 ### Backend-owned generations
+
+**Transport recovery:** Both generation subscribers accept LF/CRLF framing across byte boundaries and require the terminal `event: end`. A premature EOF or transient stream failure re-subscribes once to the same generation, skipping already delivered blocks from its retained byte replay. It does not start duplicate model work. Retention remains 30 seconds for ephemeral generations and five minutes for persistent ones, with the existing 16 MB cap; eviction or another disconnect surfaces an error. Readers are cancelled/released on early termination. The nonstreaming response parser assembles text, reasoning, and tool-call deltas when a provider returns SSE despite `stream: false`.
 
 Main chat: `POST /api/generations` + `GET .../stream` with replay. Client stores `chat.currentGenerationId`; reload re-subscribes via [`src/chat/generation-resume.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/chat/generation-resume.ts). Stop: [`src/chat/stop-generation.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/chat/stop-generation.ts). `runChatTurn` `finally` clears that id unless a resumable `system` Stop so the **agent activity** fallback row cannot keep ticking after the turn. **Boot resume gate** ([`src/boot/resume-gate-boot.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/boot/resume-gate-boot.ts), hold flag [`src/chat/resume-gate.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/chat/resume-gate.ts)): on app open, asks before restarting an interrupted chat generation or unfinished tool batch — including after **Quit Minnow**, which cancels generations. Mid-turn work stamps persisted `chat.resumeInterrupted` ([`src/chat/resume-interrupted.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/chat/resume-interrupted.ts)); Electron `before-quit` calls `__minnowPrepareForShutdown` so the marker is flushed before generations die. Chat-switch generation/tool resume no-ops while the gate is held. Under V2 the gate is chat-only: the client no longer resumes boards at boot, so there is nothing on this side to park — the server engine owns board lifecycle through its own journal + reconcile. **Agent activity panel** ([`src/ui/agent-activity-panel.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/agent-activity-panel.ts), OS menubar next to notifications): lists in-flight main turns, sub-agents, and title jobs across all apps. **Stop all** (footer, confirm via [`appConfirm`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/app-dialog.ts)) calls [`stopAllAgentActivity`](https://github.com/HenriGrimm/Minnow/blob/main/src/chat/stop-all-agent-activity.ts) to halt orchestrate boards, Super Plan, streaming chats, sub-agents, title jobs, and desktop research runs; `/loop` schedules are left running.
 
@@ -719,6 +731,8 @@ Scoped suites: see `package.json` (`test:memory`, `test:brain`, `test:product-wi
 ---
 
 ## Key files
+
+**Model routers:** `server/model-routers/` owns workspace-scoped router configuration, persisted sticky assignments/overrides, smooth rank-weighted or priority selection, and FIFO admission keyed by provider/model. Data lives in `~/.minnow/model-routers/<sha256-workspace-path>.json`; writes use atomic replacement and revision checks. Activity/telemetry is session-only. `/api/generations/routers` supports GET/PUT configuration; `/:routerId/activity` returns live counters/assignments/availability; POST `/:routerId/override` changes a chat override. The synthetic picker provider `minnow-router` carries the router id as `model`; both HTTP and in-process generation bindings dispatch to `pumpRouterGeneration`. Each attempt uses the existing provider transport with same-candidate retries disabled. A `minnow_router` SSE control payload identifies assignments and resets failed partial responses before failover (`phase: loading | waiting | generating`); the shared runner emits `response_restart` or `loading_model`, clearing prose on restart, and the chat painter / stream status show **Loading model…** while a My Models serve comes up. Providers are checked against live catalogs and persisted capabilities; **My Models** (`minnow-library` + `gguf:`/`mlx:`) entries are eligible from the cached library even when unloaded. [`library-serve.js`](https://github.com/HenriGrimm/Minnow/blob/main/server/model-routers/library-serve.js) serializes local load/swap: wait until in-flight llama.cpp / MLX generations finish, then [`resolveLibraryAttemptBinding`](https://github.com/HenriGrimm/Minnow/blob/main/server/models/library-binding.js) → `startServe` / `admitServe`. `admitServe` also skips victims that still have in-flight completions. llama-cpp-local / mlx-lm-local are omitted from the Routers editor; the surface is My Models plus other configured providers. `src/models/routers.ts` caches workspace defaults for synchronous new-chat creation, while existing chats retain their explicit binding. Models → Routers is a lazy section (`src/ui/models/routers-panel.ts`) with editable rank, live capacity graph, telemetry, and overrides. Coverage: `test/model-routers/`.
 
 | File | Role |
 |------|------|
