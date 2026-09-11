@@ -58,7 +58,6 @@
 - [Issues](Manual-Apps-Issues)
 - [Models](Manual-Apps-Models)
 - [Apps overview](Manual-Apps-Overview)
-- [Research](Manual-Apps-Research)
 - [Scheduler](Manual-Apps-Scheduler)
 - [Settings](Manual-Apps-Settings)
 

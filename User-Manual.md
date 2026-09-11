@@ -53,7 +53,6 @@ Press **?** anywhere outside a text field for the keyboard shortcut sheet.
 - [Models](Manual-Apps-Models) — downloads, local serving, providers, routing, sampler, usage
 - [Issues](Manual-Apps-Issues) — list, board, agent triage
 - [Brain](Manual-Apps-Brain) — your wiki, memories, ingest, and code index
-- [Research](Manual-Apps-Research) — multi-round web and codebase research with a saved library
 - [Scheduler](Manual-Apps-Scheduler) — interval and cron jobs
 - [Settings](Manual-Apps-Settings) — the full map of every settings section
 
