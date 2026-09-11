@@ -85,7 +85,6 @@
 **Orchestrate**
 - [Agents, sub-agents, and packs](Manual-Orchestrate-Agents)
 - [Orchestrate boards](Manual-Orchestrate-Boards)
-- [Super Plan](Manual-Orchestrate-Super-Plan)
 
 **Overview**
 - [Minnow manual](User-Manual)

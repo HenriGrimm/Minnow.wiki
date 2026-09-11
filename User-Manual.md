@@ -60,7 +60,6 @@ Press **?** anywhere outside a text field for the keyboard shortcut sheet.
 ### Orchestrate
 
 - [Orchestrate boards](Manual-Orchestrate-Boards) — turn a plan into a kanban board that agents work through
-- [Super Plan](Manual-Orchestrate-Super-Plan) — the interview-to-spec planning pipeline
 - [Agents, sub-agents, and packs](Manual-Orchestrate-Agents) — work agents, delegation, autopilot, watchdog
 
 ### Extend Minnow

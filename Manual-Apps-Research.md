@@ -73,6 +73,5 @@ Research means fetching pages, so the sites you research do see requests from yo
 
 ## Related
 
-- [Super Plan](Manual-Orchestrate-Super-Plan) — uses this engine as its research stage
 - [Brain app](Manual-Apps-Brain)
 - [Settings app](Manual-Apps-Settings)
