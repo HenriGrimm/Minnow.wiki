@@ -8,6 +8,8 @@ Authoritative technical reference for the codebase. For orientation, start with 
 
 ## What it is
 
+**Source Control deletion:** `src/ui/scc-refs.ts` provides checkbox selection and confirmed bulk deletion in Branches and Worktrees. Selection is limited to visible eligible rows and scoped to the browse root. Bulk operations run sequentially without force, preserve failed selections, and report individual failures. `/api/git` operation `deleteRemoteBranch` validates a configured remote and tracking ref, protects `main`/`master`/HEAD, and pushes a fully qualified deletion refspec; local branches are retained.
+
 Minnow is a **full agentic development workspace** (local-first, AGPL): a **Vite + TypeScript SPA**, a **Node tool server** (`server.js`), and an **Electron shell** (Minnow Shell). **Code** is the primary surface; the other apps support work done there. It targets **LM Studio** and other **OpenAI-compatible** providers. End users install packaged builds from [GitHub Releases](https://github.com/HenriGrimm/Minnow/releases) ([manual install](Manual-Get-Started-Install)); **`npm start`** is the development path ([setup from source](Contributor-Setup-From-Source)).
 
 | Layer | Role |
@@ -240,6 +242,8 @@ The end-of-run report (`src/orchestrator/board-report.ts`) is a full-width dashb
 ---
 
 ## Chat, sessions, and streaming
+
+**Turn checklists:** `src/ui/todo-panel.ts` reads successful `todo_write` results per turn and renders a collapsible todo list directly below the activity disclosure. Checklists stay in the transcript, with wrapping task labels and completion counts. Failed tool rows remain behind the activity disclosure even for failed or stopped turns.
 
 **Chat presentation:** Settings → Appearance → Chat view selects `compact` (default) or `full`, persisted as `chatView` in `appearance.json` and cached under `minnow.appearance.chatView`. `src/chat/transcript-turns.ts` derives visible user-turn boundaries and selected run timing without changing history. `src/ui/chat-work.ts` adds per-turn Working/Worked disclosures while retaining the original transcript nodes and absolute history indices for streaming, tools, actions, and chunked backfill. Compact hides intermediate activity; final replies, failures, and stopped output stay visible. Full keeps every transcript row visible while tool-call `<details>` and thoughts toggles stay collapsed until the user expands them. Recorded per-turn file summaries in `chat-turn-changes.ts` use the code-change ledger's inclusive history range and lazy inline diff review. This is display grouping, not model-context compaction.
 
