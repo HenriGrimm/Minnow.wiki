@@ -75,6 +75,7 @@
 **Extend Minnow**
 - [Use Minnow from another device](Manual-Extend-Companion)
 - [Integrations](Manual-Extend-Integrations)
+- [Connect other agents to Minnow](Manual-Extend-Mcp-Hub)
 - [Voice](Manual-Extend-Voice)
 
 **Get started**
