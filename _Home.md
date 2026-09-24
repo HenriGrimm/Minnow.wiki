@@ -23,6 +23,7 @@ In-app help: menubar **?** → `#/wiki` ( **`documentation/manual/`** plus roadm
 | [Commands](Contributor-Commands) | Every npm script, headless CLI, test suites, environment variables. |
 | [Architecture](Contributor-Architecture) | The three processes, SPA, tool server, agent layer. |
 | [context.md](Developer-Reference) | Complete technical reference: every subsystem, API, and store. |
+| [Plugin authoring](Manual-Plugins) | Package tools, connections, panels and skills; live installation and lifecycle. |
 | [Tool authoring](Plugins-Tool-Authoring) | Local tool plugins for `~/.minnow/tools/`. |
 | [Agent packs](Agent-Packs) | Bundle prompts and agents for sharing. |
 | [Design system](Design-System) | `--mn-*` tokens, primitives, themes. |

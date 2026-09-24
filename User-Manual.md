@@ -64,6 +64,8 @@ Press **?** anywhere outside a text field for the keyboard shortcut sheet.
 
 ### Extend Minnow
 
+- [Plugins](Manual-Plugins) — create, install and manage tools, connections, panels and skills
+
 - [Integrations](Manual-Extend-Integrations) — MCP servers, language servers, browser automation, webhooks, search
 - [Connect other agents to Minnow](Manual-Extend-Mcp-Hub) — use Issues, Brain, and the manual through MCP
 - [Voice](Manual-Extend-Voice) — dictation and spoken replies

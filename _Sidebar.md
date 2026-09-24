@@ -88,6 +88,7 @@
 - [Orchestrate boards](Manual-Orchestrate-Boards)
 
 **Overview**
+- [Plugins](Manual-Plugins)
 - [Minnow manual](User-Manual)
 
 **Reference**
