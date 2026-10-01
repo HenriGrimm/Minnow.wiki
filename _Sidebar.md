@@ -22,6 +22,7 @@
 
 **Design system**
 - [CSS file map](Design-System-Css-Map)
+- [Dropdowns and menus](Design-System-Dropdowns)
 - [Layout shell](Design-System-Layout-Shell)
 - [UI primitives](Design-System-Primitives)
 - [Minnow design system (current state)](Design-System)

@@ -12,6 +12,7 @@ Living inventory of Minnow's UI layer as implemented in code. Minnow has **no Re
 | Theme runtime | [`src/theme.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/theme.ts) → [`src/ui/theme.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/theme.ts) |
 | Custom overrides | [`src/appearance/types.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/appearance/types.ts), [`custom-theme.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/appearance/custom-theme.ts) |
 | Shared settings primitives | [`src/ui/settings-controls.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/settings-controls.ts) + [`settings-controls.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/settings-controls.css) |
+| Dropdowns and menus | [`dropdowns.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/dropdowns.css), `--mn-menu-*` in [`tokens.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/tokens.css), [`context-menu.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/context-menu.ts) |
 | Global primitives | [`global.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/global.css), [`topbar.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/topbar.css), [`input.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/input.css), [`messages.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/messages.css), [`stats.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/stats.css) |
 | Minnow Shell | [`minnowos-tokens.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/minnowos-tokens.css), [`src/os/`](https://github.com/HenriGrimm/Minnow/blob/main/src/os/) |
 | Human spec | [`DESIGN.md`](https://github.com/HenriGrimm/Minnow/blob/main/DESIGN.md), [`PRODUCT.md`](https://github.com/HenriGrimm/Minnow/blob/main/PRODUCT.md) |
@@ -24,6 +25,7 @@ Living inventory of Minnow's UI layer as implemented in code. Minnow has **no Re
 | [tokens.md](Design-System-Tokens) | `--mn-*` catalog, layout/motion tokens, derived semantics |
 | [themes.md](Design-System-Themes) | 16 palette themes, storage keys, customization |
 | [primitives.md](Design-System-Primitives) | Buttons, chips, inputs, settings controls, toast |
+| [dropdowns.md](Design-System-Dropdowns) | Shared menu tokens, native selects, custom menus, keyboard focus |
 | [layout-shell.md](Design-System-Layout-Shell) | Top bar, sidebar, composer, stats strip, breakpoints |
 | [shell.md](Design-System-Shell) | Minnow Shell, `--os-*` aliases, wallpaper |
 | [css-map.md](Design-System-Css-Map) | Stylesheet → feature mapping |
