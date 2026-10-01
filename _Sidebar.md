@@ -13,6 +13,7 @@
 **Contributing**
 - [Accessibility and keyboard-first audit](Contributor-Accessibility-Audit)
 - [Minnow apps](Contributor-Apps-And-Routes)
+- [Architecture inventory](Contributor-Architecture-Inventory)
 - [Architecture overview](Contributor-Architecture)
 - [Command reference](Contributor-Commands)
 - [LAN companion](Contributor-Lan-Companion)
