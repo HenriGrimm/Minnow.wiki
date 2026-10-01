@@ -93,6 +93,7 @@
 - [Minnow manual](User-Manual)
 
 **Reference**
+- [Backup and restore](Manual-Reference-Backup-And-Restore)
 - [Where your data lives](Manual-Reference-Configuration)
 - [Glossary](Manual-Reference-Glossary)
 - [Keyboard shortcuts](Manual-Reference-Keyboard-Shortcuts)

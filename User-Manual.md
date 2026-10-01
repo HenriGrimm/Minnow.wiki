@@ -74,7 +74,8 @@ Press **?** anywhere outside a text field for the keyboard shortcut sheet.
 ### Reference
 
 - [Keyboard shortcuts](Manual-Reference-Keyboard-Shortcuts)
-- [Where your data lives](Manual-Reference-Configuration) — Minnow home, what to back up, `MINNOW_HOME`
+- [Where your data lives](Manual-Reference-Configuration) — Minnow home, its layout, `MINNOW_HOME`
+- [Backup and restore](Manual-Reference-Backup-And-Restore) — one-file backups, scheduled snapshots, moving to a new computer
 - [Privacy and security](Manual-Reference-Privacy-And-Security) — what leaves your machine, and what stops it
 - [Troubleshooting](Manual-Reference-Troubleshooting)
 - [Glossary](Manual-Reference-Glossary)
