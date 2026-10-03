@@ -37,6 +37,7 @@
 - [Architecture overview](Guides-Architecture)
 - [Command reference](Guides-Commands)
 - [Configuration & storage](Guides-Configuration)
+- [How Minnow's context compression works](Guides-Context-Compression-Explained)
 - [Keyboard shortcuts](Guides-Keyboard-Shortcuts)
 - [LAN companion](Guides-Lan-Companion)
 - [Model bench: Flip Match v1](Guides-Model-Bench-Flip-Match-V1)
