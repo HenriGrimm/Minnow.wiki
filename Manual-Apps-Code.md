@@ -4,6 +4,10 @@ Code is the development environment: a file tree, an editor with AI completion a
 
 Open it from the **app rail** or **Open Code** in Home. It takes the full screen.
 
+## Pin a chat
+
+Right-click a chat in the sidebar and choose **Pin to top** to keep it in a **Pinned** section above every other chat and group, however long ago it was last used. The most recently pinned chat is listed first. A pinned chat that belongs to a group is listed under Pinned instead of in the group, and returns to the group when you choose **Unpin**.
+
 ## Share a chat
 
 Right-click a chat in the sidebar and choose **Copy chat transcript** to paste its conversation and tool activity into another chat. **Export chat as HTML** downloads a standalone transcript with rendered Markdown, code, embedded image attachments, and expandable tool calls and results. Open the HTML file in a browser to read, share, or print it. Exports include the saved conversation; hidden prompts and private reasoning are omitted.
@@ -72,6 +76,10 @@ Language-server diagnostics, hover and signature help work where a server is ins
 
 Files get the same colourful icons as VS Code, in the tree and on tabs.
 
+### Markdown files
+
+Markdown files open as a rendered preview, and you can edit them right there. Click any paragraph, heading, list, table or code block and it turns into its Markdown source. Edit it, then click elsewhere (or press **Ctrl/Cmd+Enter**) to see it rendered again. **Esc** throws away the changes to that block, and **Ctrl/Cmd+S** saves the file. Only the block you touched changes; the rest of the file stays exactly as it was. Links stay clickable, and selecting text to copy it does not open a block. To work on the whole file as source, right-click and choose **Open as code** (**Open as preview** switches back). Unsaved edits carry over when you switch.
+
 ### Godot projects
 
 Open a folder containing `project.godot` and Minnow recognises it automatically. If Godot 4 is already on `PATH`, in a standard installation location, or in your Downloads or Desktop folder, no setup is required. Portable Windows builds may remain in their extracted folder.
@@ -135,7 +143,7 @@ For **Local workflow (act)**, install [act](https://nektosact.com/installation/)
 
 **Runs → Local runs** shows status and logs. Runs continue when you close Source Control or reload its view. Logs are capped at 4 MiB per run and completed records are retained for seven days. Server shutdown stops local runs; interrupted runs are not automatically restarted. Local action secrets are passed only when selected and known values are masked in captured output.
 
-**Releases** lists GitHub drafts, prereleases, and published releases. Create a draft from an existing tag or an explicitly selected remote commit for a new tag. Edit the title and notes, generate notes through GitHub, choose prerelease/latest settings, and publish when ready. Upload assets using paths relative to the worktree; downloads use a selected relative directory. Replacing or deleting an asset requires confirmation. Deleting a release preserves its Git tag. Immutable releases and accounts without write access show read-only controls. **Run release workflow** opens a popover for the mapped GitHub workflow. In **Actions → Workflows → GitHub**, select a manually runnable workflow and choose **Use for releases** to map it to this button. The mapping is saved locally per GitHub host and repository and applies across its worktrees. From Releases, choose a remote branch or tag, complete the workflow inputs, and select **Run on GitHub**. Inputs reload when the ref changes. Dispatch acceptance means GitHub received the request; **View runs** opens Actions to follow execution. Use **Change workflow** to pick another workflow, or **Remove release mapping** in its workflow inspector to clear the mapping. Running a workflow and creating a release are separate operations.
+**Releases** lists GitHub drafts, prereleases, and published releases. Create a draft from an existing tag or an explicitly selected remote commit for a new tag. Drafts open ready to edit. Select **Write draft** to create user-facing release notes from commit subjects and bodies since the last published release, including prereleases. Override the previous tag when needed; an initial release uses the full target history. The writer uses your utility model, or your default model when no utility override is set. Review the Notes and preview, use **Undo** to restore your preceding edits, and select **Save changes** to save. **Cancel** keeps your notes intact. **Generate with GitHub** remains available. Edit published releases with **Edit release**, choose prerelease/latest settings, and publish drafts when ready. Upload assets using paths relative to the worktree; downloads use a selected relative directory. Replacing or deleting an asset requires confirmation. Deleting a release preserves its Git tag. Immutable releases and accounts without write access show read-only controls. **Run release workflow** opens a popover for the mapped GitHub workflow. In **Actions → Workflows → GitHub**, select a manually runnable workflow and choose **Use for releases** to map it to this button. The mapping is saved locally per GitHub host and repository and applies across its worktrees. From Releases, choose a remote branch or tag, complete the workflow inputs, and select **Run on GitHub**. Inputs reload when the ref changes. Dispatch acceptance means GitHub received the request; **View runs** opens Actions to follow execution. Use **Change workflow** to pick another workflow, or **Remove release mapping** in its workflow inspector to clear the mapping. Running a workflow and creating a release are separate operations.
 
 Agents use the same services through `action_inspect`, `action_run`, `action_cancel`, `action_command`, `release_inspect`, `release_manage`, and `release_asset`. Inspection defaults to Full permission; mutations default to Ask. Plan mode allows inspection only for these tools.
 

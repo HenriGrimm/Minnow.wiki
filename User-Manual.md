@@ -32,6 +32,7 @@ Press **?** anywhere outside a text field for the keyboard shortcut sheet.
 
 - [Install and first launch](Manual-Get-Started-Install) — installers, SmartScreen, updates, the system tray
 - [Connect a model](Manual-Get-Started-Connect-A-Model) — LM Studio, Ollama, local serve, cloud APIs, routing
+- [Costs and providers](Manual-Get-Started-Costs-And-Providers) — pricing, subscriptions, free options, and local hardware compared
 - [Your first chat](Manual-Get-Started-First-Chat) — workspace picker, Code chat, approving a tool
 
 ### Core concepts

@@ -83,6 +83,7 @@
 
 **Get started**
 - [Connect a model](Manual-Get-Started-Connect-A-Model)
+- [Costs and providers](Manual-Get-Started-Costs-And-Providers)
 - [Your first chat](Manual-Get-Started-First-Chat)
 - [Install and first launch](Manual-Get-Started-Install)
 
