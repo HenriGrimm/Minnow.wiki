@@ -58,7 +58,7 @@
 **Apps**
 - [Brain](Manual-Apps-Brain)
 - [Code](Manual-Apps-Code)
-- [Home](Manual-Apps-Home)
+- [Dashboard](Manual-Apps-Home)
 - [Issues](Manual-Apps-Issues)
 - [Models](Manual-Apps-Models)
 - [Apps overview](Manual-Apps-Overview)
