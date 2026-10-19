@@ -16,9 +16,9 @@
 - [Architecture inventory](Contributor-Architecture-Inventory)
 - [Architecture overview](Contributor-Architecture)
 - [Command reference](Contributor-Commands)
-- [LAN companion](Contributor-Lan-Companion)
 - [Orchestrator V2 board testing](Contributor-Orchestrate-Board-Testing)
 - [Contributing to Minnow](Contributor)
+- [Remote devices](Contributor-Remote-Devices)
 - [Setup from source](Contributor-Setup-From-Source)
 
 **Design system**
@@ -76,7 +76,7 @@
 - [Tools and permissions](Manual-Concepts-Tools-And-Permissions)
 
 **Extend Minnow**
-- [Use Minnow from another device](Manual-Extend-Companion)
+- [Use Minnow on your phone](Manual-Extend-Companion)
 - [Integrations](Manual-Extend-Integrations)
 - [Connect other agents to Minnow](Manual-Extend-Mcp-Hub)
 - [Voice](Manual-Extend-Voice)

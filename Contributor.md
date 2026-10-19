@@ -17,7 +17,7 @@ Documentation for cloning the repo, running from source, testing, and understand
 |-----|----------------|
 | [orchestrate-board-testing.md](Contributor-Orchestrate-Board-Testing) | `test:orchestrator`, fake model, scenario contract, journal suite |
 | [accessibility-audit.md](Contributor-Accessibility-Audit) | Keyboard-first checklist, focus, screen readers, contrast regression |
-| [lan-companion.md](Contributor-Lan-Companion) | LAN pairing, security boundary, companion layout (MIN-393) |
+| [remote-devices.md](Contributor-Remote-Devices) | Phone access: ingress listeners, device credentials, connecting, built-in Tailscale |
 
 ## Related references
 

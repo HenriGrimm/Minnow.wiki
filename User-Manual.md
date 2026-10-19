@@ -70,7 +70,7 @@ Press **?** anywhere outside a text field for the keyboard shortcut sheet.
 - [Integrations](Manual-Extend-Integrations) — MCP servers, language servers, browser automation, webhooks, search
 - [Connect other agents to Minnow](Manual-Extend-Mcp-Hub) — use Issues, Brain, and the manual through MCP
 - [Voice](Manual-Extend-Voice) — dictation and spoken replies
-- [Use Minnow from another device](Manual-Extend-Companion) — the LAN companion
+- [Use Minnow on your phone](Manual-Extend-Companion) — connect a phone or tablet, at home or anywhere
 
 ### Reference
 
