@@ -88,7 +88,7 @@
 - [Install and first launch](Manual-Get-Started-Install)
 
 **Orchestrate**
-- [Agents, sub-agents, and packs](Manual-Orchestrate-Agents)
+- [Board work agents](Manual-Orchestrate-Agents)
 - [Orchestrate boards](Manual-Orchestrate-Boards)
 
 **Overview**
