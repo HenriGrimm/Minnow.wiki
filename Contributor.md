@@ -18,6 +18,7 @@ Documentation for cloning the repo, running from source, testing, and understand
 | [orchestrate-board-testing.md](Contributor-Orchestrate-Board-Testing) | `test:orchestrator`, fake model, scenario contract, journal suite |
 | [accessibility-audit.md](Contributor-Accessibility-Audit) | Keyboard-first checklist, focus, screen readers, contrast regression |
 | [remote-devices.md](Contributor-Remote-Devices) | Phone access: ingress listeners, device credentials, connecting, built-in Tailscale |
+| [agent-conversation-recovery.md](Contributor-Agent-Conversation-Recovery) | Persistent conversation archives, startup/restore ordering and compatible rollback |
 
 ## Related references
 

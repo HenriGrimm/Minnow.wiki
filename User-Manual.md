@@ -45,6 +45,7 @@ Press **?** anywhere outside a text field for the keyboard shortcut sheet.
 ### Chat
 
 - [Working in chat](Manual-Chat-Chatting) — attachments, dictation, queueing, steering, stopping, undo, branches
+- [Agent conversations](Manual-Chat-Persistent-Agent-Chats) — saved child chats, per-agent models, requests and messages between chats
 - [Skills and slash commands](Manual-Chat-Skills-And-Commands) — `/` skills, the Skills Library, `/goal`, `/loop`
 
 ### Apps

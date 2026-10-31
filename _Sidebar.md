@@ -12,6 +12,7 @@
 
 **Contributing**
 - [Accessibility and keyboard-first audit](Contributor-Accessibility-Audit)
+- [Persistent conversation storage and recovery](Contributor-Agent-Conversation-Recovery)
 - [Minnow apps](Contributor-Apps-And-Routes)
 - [Architecture inventory](Contributor-Architecture-Inventory)
 - [Architecture overview](Contributor-Architecture)
@@ -67,6 +68,7 @@
 
 **Chat**
 - [Working in chat](Manual-Chat-Chatting)
+- [Agent conversations](Manual-Chat-Persistent-Agent-Chats)
 - [Skills and slash commands](Manual-Chat-Skills-And-Commands)
 
 **Core concepts**
