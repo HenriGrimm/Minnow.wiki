@@ -23,6 +23,7 @@
 - [Setup from source](Contributor-Setup-From-Source)
 
 **Design system**
+- [Component library](Design-System-Components)
 - [CSS file map](Design-System-Css-Map)
 - [Dropdowns and menus](Design-System-Dropdowns)
 - [Layout shell](Design-System-Layout-Shell)
