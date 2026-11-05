@@ -16,6 +16,7 @@
 - [Minnow apps](Contributor-Apps-And-Routes)
 - [Architecture inventory](Contributor-Architecture-Inventory)
 - [Architecture overview](Contributor-Architecture)
+- [Chat scrolling](Contributor-Chat-Scroll)
 - [Command reference](Contributor-Commands)
 - [Orchestrator V2 board testing](Contributor-Orchestrate-Board-Testing)
 - [Contributing to Minnow](Contributor)
