@@ -18,11 +18,17 @@ The composer is a card at the bottom of the chat column: the message field on to
 
 **Enter** sends, **Shift+Enter** adds a line. While a turn is running, **Enter** steers it and **Cmd+Enter** (Mac) or **Ctrl+Enter** (Windows/Linux) queues a follow-up for later. Empty Enter does nothing. **↑** with the caret at the start of the composer walks back through your previous prompts, shell-style; **↓** walks forward.
 
+In an idle server-owned chat, your accepted message appears in the conversation with **Sending…** while its reply starts. Follow-ups waiting behind an active reply appear above the composer.
+
 Drafts survive switching chats.
 
 Chats save automatically across windows. If two windows save competing edits, Minnow keeps saving and preserves the displaced transcript and draft as an archived chat with **(recovered)** in its title. Recovery copies do not start agents or scheduled work.
 
-After a completed reply, an empty composer can show a faint suggested follow-up. Press **Tab** to put it in the composer, edit it if needed, then press **Enter** to send. **Escape** dismisses the suggestion; typing your own message dismisses it too. You can also click the **Tab** hint to use it. Suggestions use **Models → Routing → Utility tasks** when assigned, otherwise the chat's model, and make a short additional model request. Suggestions stay out of saved drafts until accepted.
+Supported ordinary General, Build, Plan and Debug chats run on Minnow's local server. On send, an idle saved chat switches ownership only after its history is durable; a live turn is never taken over. Reloading or closing its chat view does not cancel server-capable work while Minnow's server remains running. Browser, clipboard or other connected-host actions can wait for a capable host to reconnect. Quitting Minnow stops its server; interrupted writes require explicit recovery, not automatic replay. Older conversations with unfinished tool/native recovery, compacted legacy context or active controllers retain their compatibility workflow until resolved.
+
+Server-owned history cannot be rewritten locally. A saved human message with a captured turn offers **Replay in new chat**: it starts a new branch without repeating historical tool calls or restoring past filesystem state. Model/mode changes apply to later submitted turns; active and already queued work keeps its accepted configuration.
+
+After a completed reply, an empty composer can show a faint suggested follow-up. Press **Tab** to put it in the composer, edit it if needed, then press **Enter** to send. **Escape** dismisses the suggestion; typing your own message dismisses it too. You can also click the **Tab** hint to use it. Suggestions use the chat's model and make a short additional model request. For a model pool, the suggestion uses the model that handled the reply. Suggestions stay out of saved drafts until accepted.
 
 Right-click a chat message for **Copy** and **Select All**, alongside **Create issue…** and **Add to issue**. Copy uses your selected text, or the whole message when nothing is selected. Select All stays inside the chat pane. Cut and Paste are disabled on saved messages. In the desktop app, right-click the composer or a message edit field for **Undo**, **Redo**, **Cut**, **Copy**, **Paste**, and **Select All**; unavailable actions are disabled.
 
@@ -32,7 +38,7 @@ The chat list shows one line per chat: the model's provider logo, the title, and
 
 The bottom of the chat list has **Working** and **Archive** views, each with a chat count. Hover a chat and click the archive button (or right-click and choose **Archive chat**) to move it out of Working; a section with merged or closed pull requests offers **Archive N finished**. Each archive shows an **Undo** toast. In Archive, chats are grouped by when they were archived and can be searched; hover a chat and click **Restore**, or tick several and choose **Restore** to return them to Working. Archiving keeps the conversation, worktree, pin and group, and does not stop a running reply. You can still open and continue archived chats. **New chat** returns to Working.
 
-Selecting a model in the composer remembers it for new chats across all projects and restarts. Existing chats keep their own models. Opening an old chat, running background work, or a pool choosing a model does not change the remembered choice. Changing the model during an ordinary chat response stops that generation; the next turn uses the new selection. [Agent conversations](Manual-Chat-Persistent-Agent-Chats) use **Stop and switch** and keep each queued message's captured model. A child model change does not change the remembered model for new ordinary chats.
+Selecting a model in the composer remembers it for new chats across all projects and restarts. Existing chats keep their own models. Opening an old chat, running background work, or a pool choosing a model does not change the remembered choice. In a server-owned ordinary chat, model changes apply to newly submitted turns; active and already queued work keeps its captured model. A compatibility chat stops its current generation when you change the model. [Agent conversations](Manual-Chat-Persistent-Agent-Chats) use **Stop and switch** and keep each queued message's captured model. A child model change does not change the remembered model for new ordinary chats.
 
 Clicking the **branch icon** enables Worktree for this chat without creating a
 checkout. Send your message to create a named branch from the current commit and
@@ -40,11 +46,7 @@ prepare project dependencies. A **Setting up your worktree** panel appears in ch
 your message runs in that checkout when setup finishes. Uncommitted edits stay in
 the original checkout. The selection survives a reload.
 
-If setup fails, the checkout is kept and your draft and attachments stay in the
-composer. The setup panel shows the error with **Retry setup** and **Back to Local**
-actions. Send again to retry setup and run your message, or choose **Retry worktree
-setup** from the worktree menu to prepare it before sending. Minnow waits for setup
-to succeed before running the chat in the worktree.
+If setup fails, the checkout is kept. A server-owned chat retains its accepted message and attachment references; **Retry setup** prepares that same checkout but does not automatically repeat inference. Send a new message after setup succeeds. The setup panel also offers **Back to Local**, an explicit choice that keeps the worktree's files. Compatibility chats retain their draft and attachments for retry. Minnow never silently runs the message in Local when worktree setup fails.
 
 Click the **worktree name** to open its menu. Choose **Switch branch** for a different branch in that checkout, **Change worktree…** for an existing checkout, or **New worktree** for a custom name and start branch. **Back to Local** preserves the worktree and its files; enabling it again reuses that chat's managed checkout. Use Source Control or issue delivery controls for cleanup.
 
@@ -60,7 +62,7 @@ In the desktop app, Minnow automatically prevents idle system sleep while a chat
 
 **Compact view** draws a running turn as a timeline under your prompt. A round of reads and searches is one step — **Explored 5 files, 1 search** — with the files it touched as chips; open it for the individual calls. Thinking time rides on the step it led to. While the run is live, a line above the composer shows **Working**, the elapsed time, and how many actions the turn has taken.
 
-When the turn finishes it folds into one line — **Worked 6m 55s · 20 reads · 16 searches** — with the final answer below it. Expand the line to see the timeline again. Recorded file changes appear in an **Edited files** card with per-file counts, **Review**, and — on the latest turn — **Commit** and **Create PR**. Copy, remake, and the reply's speed sit under the latest answer. Failed and stopped replies remain visible, with a notice that carries the recovery actions.
+When the turn finishes it folds into one line — **Worked 6m 55s · 20 reads · 16 searches** — with the final answer below it. Expand the line to see the timeline again. Adjacent tool calls appear in expandable groups, including when you reopen a saved chat; open a group for individual inputs and results. Narration, reasoning summaries, and agent assignments keep their own places in the timeline. Recorded file changes appear in an **Edited files** card with per-file counts, **Review**, and — on the latest turn — **Commit** and **Create PR**. Copy, remake, and the reply's speed sit under the latest answer. Failed and stopped replies remain visible, with a notice that carries the recovery actions.
 
 Choose **Settings → Appearance → Chat view → Full** to keep every step visible in the transcript. Tool calls and thoughts stay collapsed until you expand them. Switch back to **Compact** for the quieter view. The preference applies immediately and is saved across restarts; it changes only the display, not the conversation sent to the model.
 
@@ -68,9 +70,9 @@ Claude and Codex reasoning summaries appear under **Reasoning summary**. A separ
 
 You do not have to sit still and wait.
 
-**Type a correction or more context and press Enter.** Minnow applies it at the next step between tool rounds, keeping the current turn intact. Until then, the strip above the composer shows **Steering at next step** and your text, with a cancel button. Successive corrections are kept in send order. Once applied, the correction appears in the transcript as **You steered**. If the reply finishes without another tool round, the correction starts a follow-up turn.
+**Type a correction or more context and press Enter.** Your message appears in the conversation immediately, like any other message. You can include images or send an image on its own. Minnow applies the feedback at the next model step, keeping the current run intact. Messages stay separate and keep their send order. Feedback received during a text-only response is picked up before the run finishes.
 
-Press **Cmd+Enter** (Mac) or **Ctrl+Enter** (Windows/Linux) for a separate task that should wait until the current reply finishes. Queued messages stay in the composer strip until sent, with controls to edit, steer the current run, or delete. Editing happens in place and keeps your current draft. Attachments stay in the composer until the running reply finishes; mid-turn messages are text only. `/compact` also waits for the reply to finish.
+Press **Cmd+Enter** (Mac) or **Ctrl+Enter** (Windows/Linux) for a separate task that should wait until the current reply finishes. Queued messages stay in the composer strip until sent, with controls to edit, steer the current run, or delete. Editing happens in place and keeps your current draft. `/compact` also waits for the reply to finish.
 
 On a local llama.cpp or MLX model the status line beside the assistant row shows a load percent while weights come up, a prefill percent while the prompt is ingested, then a live token count while it generates (including while it is calling a tool).
 
@@ -90,7 +92,7 @@ A connection that accumulates more than 4 MiB of pending stream data or stalls f
 - **Activity** — the menubar dropdown shows what needs your input, what is running, and recent outcomes across the current workspace. Expand a running item to inspect its sub-agents, model, and context usage.
 - **Agent cards and chats** — delegated assignments are grouped in the parent transcript. Open a saved child chat for its own conversation, composer, model controls and requests. The original assignment result remains on its card. Older tasks retain their inspector and can offer **Continue as chat** from partial saved context. See [Agent conversations](Manual-Chat-Persistent-Agent-Chats).
 
-The initial assignment returns its result to the parent with a source-chat link. Follow-up messages sent directly to the child stay in that child and do not automatically wake the old parent. **Stop chat** stops the current reply and all its sub-agents. **Stop agents** stops only delegated work while the parent continues.
+The initial assignment returns its result to the parent with a source-chat link. Follow-up messages sent directly to the child stay in that child and do not automatically wake the old parent. Use **Stop** in the composer to stop the current reply and all its sub-agents, including agents still working after the parent's reply finishes.
 
 ## Undoing a turn
 

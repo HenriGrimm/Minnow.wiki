@@ -41,7 +41,7 @@ An unavailable explicit model or unsupported option produces an error instead of
 
 ## Send, queue and steer
 
-The child uses the familiar composer: **Enter** steers a running reply, and **Cmd+Enter** (Mac) or **Ctrl+Enter** (Windows/Linux) queues a separate follow-up. A correction is applied at the next tool-round boundary. If the reply finishes before another boundary, the correction becomes the next turn.
+The child uses the familiar composer: **Enter** sends feedback into a running reply, and **Cmd+Enter** (Mac) or **Ctrl+Enter** (Windows/Linux) queues a separate follow-up. Feedback appears immediately as a normal chat message and can include images, including an image on its own. The agent picks it up at its next model step, including before a text-only response finishes the run.
 
 Queued rows show their saved model. Use **Edit queued message**, **Delete queued message**, or the send arrow. The arrow steers the current run while one is active and sends the queued message while idle. Editing the queued text preserves your current composer draft and the item's saved model.
 
@@ -57,12 +57,9 @@ Opening Activity or marking an item seen does not answer it. Requests remain att
 
 Some tools need a connected desktop host, browser or other capability. **Waiting for host** means the required executor is unavailable; it is not a generating spinner. Unknown tool effects show **Needs recovery** rather than being replayed automatically.
 
-## Stop controls
+## Stop work
 
-| Control | Scope |
-|---|---|
-| **Stop chat** | Stops this chat's current reply and all its sub-agents, including nested agents, and prevents old results from waking it. Unapplied corrections and queued work are held for review. |
-| **Stop agents** | Stops this conversation's child work and prevents old results from automatically waking it. The parent's own reply and queued human messages remain. |
+Use **Stop** in the composer to stop this chat's current reply and all its sub-agents, including nested agents, and prevent old results from waking it. Stop remains available while the chat is queued or waiting and while its agents are still working after its own reply finishes. Unapplied corrections and queued work are held for review.
 
 Stopping retains saved messages and partial output. A stale stop or answer from an older turn cannot act on a replacement turn. Restarting Minnow does not grant permission to repeat an uncertain file or native-tool effect.
 

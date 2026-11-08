@@ -17,6 +17,7 @@
 - [Architecture inventory](Contributor-Architecture-Inventory)
 - [Architecture overview](Contributor-Architecture)
 - [Chat scrolling](Contributor-Chat-Scroll)
+- [Ordinary server execution: admission and rollout evidence](Contributor-Chat-Server-Execution-Rollout)
 - [Command reference](Contributor-Commands)
 - [Orchestrator V2 board testing](Contributor-Orchestrate-Board-Testing)
 - [Contributing to Minnow](Contributor)
