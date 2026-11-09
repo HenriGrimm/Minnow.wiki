@@ -103,7 +103,7 @@ Keep the taxonomy small. Humans and agents share this vocabulary, and every extr
 
 ## Related
 
-- [Modes](Manual-Concepts-Modes)
+- [Tools and permissions](Manual-Concepts-Tools-And-Permissions)
 - [Code app](Manual-Apps-Code)
 - [Orchestrate boards](Manual-Orchestrate-Boards)
 

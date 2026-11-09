@@ -8,9 +8,9 @@ The composer is a card at the bottom of the chat column: the message field on to
 
 | Control | What it does |
 |---------|--------------|
-| **Mode** | The tinted pill on the left: General / Build / Plan / Debug — see [Modes](Manual-Concepts-Modes) |
+| **Permissions** | The pill on the left: Manual / Auto / Full access, one level for every chat — see [Tools and permissions](Manual-Concepts-Tools-And-Permissions) |
 | **Worktree** | Click the branch icon to enable an isolated checkout on send; click its name to change branch, switch worktrees, or go back to Local |
-| **Settings** (cog) | Context documents, code map, brain notes, and Off/Ask/Full for every tool. |
+| **Settings** (cog) | Context documents, code map, brain notes, and other turn settings. |
 | **Context ring** | Window usage; click for capacity, context breakdown, request/session totals, prompt profile, and compaction |
 | **Model · reasoning** | Per-chat model and reasoning level. Open the menu to change either. **Ctrl+M** / **Cmd+M** opens it with search focused. |
 | **Microphone** | Dictation — see [Voice](Manual-Extend-Voice) |
@@ -151,6 +151,6 @@ The model can ask *you* something mid-run with a question card rather than guess
 
 - [Agent conversations](Manual-Chat-Persistent-Agent-Chats)
 - [Skills and slash commands](Manual-Chat-Skills-And-Commands)
-- [Modes](Manual-Concepts-Modes)
+- [Tools and permissions](Manual-Concepts-Tools-And-Permissions)
 - [Context, memory, and rules](Manual-Concepts-Context-And-Memory)
 - [Keyboard shortcuts](Manual-Reference-Keyboard-Shortcuts)

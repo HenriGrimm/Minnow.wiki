@@ -77,7 +77,6 @@
 **Core concepts**
 - [Context, memory, and rules](Manual-Concepts-Context-And-Memory)
 - [How Minnow works](Manual-Concepts-How-Minnow-Works)
-- [Modes](Manual-Concepts-Modes)
 - [Tools and permissions](Manual-Concepts-Tools-And-Permissions)
 
 **Extend Minnow**
