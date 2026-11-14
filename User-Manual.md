@@ -10,7 +10,7 @@
 
 | I want to… | Start here |
 | --- | --- |
-| Find a thread, file, command, or setting | [Find your way around Graphite](Manual-Apps-Overview) |
+| Find a thread, file, command, or setting | [Find your way around Minnow](Manual-Apps-Overview) |
 | Edit a file, run a check, or open a local preview | [Work in Code](Manual-Apps-Code) |
 | Inspect a diff and commit my changes | [Source Control](Manual-Apps-Code#source-control-center) |
 | Choose what an agent can do or answer an approval | [Tools and permissions](Manual-Concepts-Tools-And-Permissions) |

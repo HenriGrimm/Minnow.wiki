@@ -7,7 +7,7 @@
 - [Install and open a workspace](Manual-Get-Started-Install)
 - [Connect a model](Manual-Get-Started-Connect-A-Model)
 - [Make and review your first change](Manual-Get-Started-First-Chat)
-- [Find your way around Graphite](Manual-Apps-Overview)
+- [Find your way around Minnow](Manual-Apps-Overview)
 - [Browse the manual by task](User-Manual)
 - [Troubleshoot a model, thread, preview, or automation](Manual-Reference-Troubleshooting)
 
