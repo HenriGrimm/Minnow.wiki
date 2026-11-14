@@ -1,84 +1,28 @@
 # Minnow manual
 
-Minnow is a full agentic development workspace that runs on your own computer: editor, agents, terminal, git, issues, planning, knowledge, and local model hosting in one app. It talks to models you host yourself — LM Studio, Ollama, `llama-server`, or any OpenAI-compatible endpoint — and it can also talk to cloud APIs if you give it a key. Either way, your chats, notes, files, and credentials stay in a folder on your disk. Nothing is uploaded to Minnow's authors, and there is no telemetry — an arrangement that was once unremarkable and is now, apparently, a feature.
+## Get to your first result
 
-You open a project folder and land in **Code**, with your files and editor beside chat. Existing project conversations stay selected; New threads open with the composer and ready issues. Five surfaces support that work from the app rail — **Source Control**, **Models**, **Brain**, **Issues**, and **Scheduler** — plus **Settings** from the menubar. The same assistant and tool set back all of them, which is the part that matters: an issue the agent files, a branch it makes, and a note it writes all refer to the same project, without you carrying anything between windows.
+1. [Install Minnow](Manual-Get-Started-Install) and open a workspace. Use **Sandbox** to try it with an empty folder.
+2. [Connect a model](Manual-Get-Started-Connect-A-Model) and select it in the composer.
+3. [Ask about the project, make a change, and review it](Manual-Get-Started-First-Chat).
 
-This manual covers the packaged app you install from GitHub Releases. If you build from source, everything here still applies, plus the developer setup notes in the [GitHub Wiki](https://github.com/HenriGrimm/Minnow/wiki).
+## Find the steps for what you want to do
 
-## Start here
+| I want to… | Start here |
+| --- | --- |
+| Find a thread, file, command, or setting | [Find your way around Graphite](Manual-Apps-Overview) |
+| Edit a file, run a check, or open a local preview | [Work in Code](Manual-Apps-Code) |
+| Inspect a diff and commit my changes | [Source Control](Manual-Apps-Code#source-control-center) |
+| Choose what an agent can do or answer an approval | [Tools and permissions](Manual-Concepts-Tools-And-Permissions) |
+| Give an agent more context, steer it, or recover a turn | [Work in a thread](Manual-Chat-Chatting) |
+| Capture a bug and give it to an agent | [Issues](Manual-Apps-Issues) |
+| Check delegated work or run a plan in worktrees | [Agent conversations](Manual-Chat-Persistent-Agent-Chats) · [Orchestrate](Manual-Orchestrate-Boards) |
+| Save a project decision or find it again | [Brain](Manual-Apps-Brain) |
+| Run a recurring check while Minnow is running | [Automations](Manual-Apps-Scheduler) |
+| Use the same thread on my phone | [Connect a device](Manual-Extend-Companion) |
+| Move my Minnow profile to another computer | [Backup and restore](Manual-Reference-Backup-And-Restore) |
+| Fix a missing model, stalled thread, or broken preview | [Troubleshooting](Manual-Reference-Troubleshooting) |
 
-If you have five minutes, do these three things in order:
+For tooling beyond the workspace, see [MCP, language servers, and browser tools](Manual-Extend-Integrations), [plugins](Manual-Plugins), and [voice](Manual-Extend-Voice).
 
-1. [Install Minnow](Manual-Get-Started-Install) and let it open.
-2. [Connect a model](Manual-Get-Started-Connect-A-Model) — without one, the model picker stays empty and nothing can answer you.
-3. [Send your first chat](Manual-Get-Started-First-Chat) and approve your first tool call.
-
-After that, [How Minnow works](Manual-Concepts-How-Minnow-Works) is the page that makes the rest of the product make sense.
-
-## Finding help while you work
-
-The **?** button in the menubar opens this manual inside Minnow. Press **Ctrl+K** / **Cmd+K** while it is open to jump to search. Pages match the version you have installed.
-
-Chat can also read this manual. Every chat can load three read-only tools — `minnow_docs_search`, `minnow_docs_read`, `minnow_docs_list` — so you can ask "how do I point Minnow at Ollama?" and get an answer with a page citation instead of a guess.
-
-Press **?** anywhere outside a text field for the keyboard shortcut sheet.
-
-**Brain is not this manual.** Brain is your own wiki, and you can edit it. This manual ships with the build and is read-only. See [Wiki and Brain](Manual-Reference-Wiki-And-Brain) if the two get confused.
-
-## Everything in this manual
-
-### Get started
-
-- [Install and first launch](Manual-Get-Started-Install) — installers, SmartScreen, updates, the system tray
-- [Connect a model](Manual-Get-Started-Connect-A-Model) — LM Studio, Ollama, local serve, cloud APIs, routing
-- [Costs and providers](Manual-Get-Started-Costs-And-Providers) — pricing, subscriptions, free options, and local hardware compared
-- [Your first chat](Manual-Get-Started-First-Chat) — workspace picker, Code chat, approving a tool
-
-### Core concepts
-
-- [How Minnow works](Manual-Concepts-How-Minnow-Works) — the shell, the tool server, what is local, what is not
-- [Tools and permissions](Manual-Concepts-Tools-And-Permissions) — the approval card, Manual/Auto/Full access, the workspace boundary
-- [Context, memory, and rules](Manual-Concepts-Context-And-Memory) — the context ring, Brain memory, standing rules
-
-### Chat
-
-- [Working in chat](Manual-Chat-Chatting) — attachments, dictation, queueing, steering, stopping, undo, branches
-- [Agent conversations](Manual-Chat-Persistent-Agent-Chats) — saved child chats, per-agent models, requests and messages between chats
-- [Skills and slash commands](Manual-Chat-Skills-And-Commands) — `/` skills, the Skills Library, `/goal`, `/loop`
-
-### Apps
-
-- [Code](Manual-Apps-Code) — editor, terminal, git, dev servers, preview: the surface you work in
-- [Source Control Center](Manual-Apps-Code#source-control-center) — changes, history, branches, stashes, worktrees, pull requests, CI
-- [Apps overview](Manual-Apps-Overview) — Code and the surfaces around it, and how each one opens
-- [Models](Manual-Apps-Models) — downloads, local serving, providers, routing, sampler, usage
-- [Issues](Manual-Apps-Issues) — list, board, agent triage
-- [Brain](Manual-Apps-Brain) — your wiki, memories, ingest, and code index
-- [Scheduler](Manual-Apps-Scheduler) — interval and cron jobs
-- [Settings](Manual-Apps-Settings) — the full map of every settings section
-
-### Orchestrate
-
-- [Orchestrate boards](Manual-Orchestrate-Boards) — turn a plan into a kanban board that agents work through
-- [Agents, sub-agents, and packs](Manual-Orchestrate-Agents) — work agents, delegation, autopilot, watchdog
-
-### Extend Minnow
-
-- [Plugins](Manual-Plugins) — create, install and manage tools, connections, panels and skills
-
-- [Integrations](Manual-Extend-Integrations) — MCP servers, language servers, browser automation, webhooks, search
-- [Connect other agents to Minnow](Manual-Extend-Mcp-Hub) — use Issues, Brain, and the manual through MCP
-- [Voice](Manual-Extend-Voice) — dictation and spoken replies
-- [Use Minnow on your phone](Manual-Extend-Companion) — connect a phone or tablet, at home or anywhere
-
-### Reference
-
-- [Keyboard shortcuts](Manual-Reference-Keyboard-Shortcuts)
-- [Where your data lives](Manual-Reference-Configuration) — Minnow home, its layout, `MINNOW_HOME`
-- [Backup and restore](Manual-Reference-Backup-And-Restore) — one-file backups, scheduled snapshots, moving to a new computer
-- [Privacy and security](Manual-Reference-Privacy-And-Security) — what leaves your machine, and what stops it
-- [Troubleshooting](Manual-Reference-Troubleshooting)
-- [Glossary](Manual-Reference-Glossary)
-- [Wiki and Brain](Manual-Reference-Wiki-And-Brain)
-- [Roadmap](Manual-Reference-Roadmap)
+To open this manual in Minnow, press **Ctrl+K** or **Cmd+K** outside the editor and search for **Open Minnow wiki**. You can search it there or ask a thread to find a page and cite it. See [Keyboard shortcuts](Manual-Reference-Keyboard-Shortcuts) for keys that depend on where focus is.

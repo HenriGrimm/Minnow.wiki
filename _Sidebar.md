@@ -13,7 +13,7 @@
 **Contributing**
 - [Accessibility and keyboard-first audit](Contributor-Accessibility-Audit)
 - [Persistent conversation storage and recovery](Contributor-Agent-Conversation-Recovery)
-- [Minnow apps](Contributor-Apps-And-Routes)
+- [Apps and routes](Contributor-Apps-And-Routes)
 - [Architecture inventory](Contributor-Architecture-Inventory)
 - [Architecture overview](Contributor-Architecture)
 - [Chat scrolling](Contributor-Chat-Scroll)
@@ -28,10 +28,10 @@
 - [Component library](Design-System-Components)
 - [CSS file map](Design-System-Css-Map)
 - [Dropdowns and menus](Design-System-Dropdowns)
-- [Layout shell](Design-System-Layout-Shell)
+- [Graphite layout](Design-System-Layout-Shell)
 - [UI primitives](Design-System-Primitives)
 - [Minnow design system (current state)](Design-System)
-- [Minnow Shell](Design-System-Shell)
+- [Graphite shell](Design-System-Shell)
 - [Themes](Design-System-Themes)
 - [Design tokens](Design-System-Tokens)
 
@@ -47,7 +47,7 @@
 - [Model bench: Flip Match v1](Guides-Model-Bench-Flip-Match-V1)
 - [Orchestrate board testing](Guides-Orchestrate-Board-Testing)
 - [Minnow guides](Guides)
-- [Release E2E testing guide](Guides-Release-E2e-Testing)
+- [Test a Minnow release in Graphite](Guides-Release-E2e-Testing)
 - [Setup guide](Guides-Setup)
 - [Troubleshooting](Guides-Troubleshooting)
 - [Minnow wiki](Guides-Wiki)
@@ -60,50 +60,50 @@
 - [GitHub Wiki publishing](Maintainer-Wiki-Publishing)
 
 **Apps**
-- [Brain](Manual-Apps-Brain)
-- [Code](Manual-Apps-Code)
-- [Issues](Manual-Apps-Issues)
-- [Models](Manual-Apps-Models)
-- [Apps overview](Manual-Apps-Overview)
-- [Scheduler](Manual-Apps-Scheduler)
-- [Settings](Manual-Apps-Settings)
+- [Save and find project knowledge in Brain](Manual-Apps-Brain)
+- [Edit, run, and review in Code](Manual-Apps-Code)
+- [Capture, assign, and review issues](Manual-Apps-Issues)
+- [Manage models, routing, and usage](Manual-Apps-Models)
+- [Find your way around Graphite](Manual-Apps-Overview)
+- [Run jobs with Automations](Manual-Apps-Scheduler)
+- [Find and change a setting](Manual-Apps-Settings)
 
 **Chat**
-- [Working in chat](Manual-Chat-Chatting)
-- [Agent conversations](Manual-Chat-Persistent-Agent-Chats)
-- [Skills and slash commands](Manual-Chat-Skills-And-Commands)
+- [Work in a thread](Manual-Chat-Chatting)
+- [Follow delegated work in agent conversations](Manual-Chat-Persistent-Agent-Chats)
+- [Use skills and slash commands](Manual-Chat-Skills-And-Commands)
 
 **Core concepts**
-- [Context, memory, and rules](Manual-Concepts-Context-And-Memory)
-- [How Minnow works](Manual-Concepts-How-Minnow-Works)
+- [Give Minnow the context it needs](Manual-Concepts-Context-And-Memory)
+- [Choose where to work](Manual-Concepts-How-Minnow-Works)
 - [Tools and permissions](Manual-Concepts-Tools-And-Permissions)
 
 **Extend Minnow**
-- [Use Minnow on your phone](Manual-Extend-Companion)
-- [Integrations](Manual-Extend-Integrations)
+- [Continue a thread on your phone](Manual-Extend-Companion)
+- [Connect tools to a workspace](Manual-Extend-Integrations)
 - [Connect other agents to Minnow](Manual-Extend-Mcp-Hub)
-- [Voice](Manual-Extend-Voice)
+- [Dictate prompts and read replies aloud](Manual-Extend-Voice)
+- [Install or build a Minnow plugin](Manual-Plugins)
 
 **Get started**
 - [Connect a model](Manual-Get-Started-Connect-A-Model)
-- [Costs and providers](Manual-Get-Started-Costs-And-Providers)
-- [Your first chat](Manual-Get-Started-First-Chat)
-- [Install and first launch](Manual-Get-Started-Install)
+- [Choose how to run and pay for models](Manual-Get-Started-Costs-And-Providers)
+- [Make and review your first change](Manual-Get-Started-First-Chat)
+- [Install and open a workspace](Manual-Get-Started-Install)
 
 **Orchestrate**
-- [Board work agents](Manual-Orchestrate-Agents)
-- [Orchestrate boards](Manual-Orchestrate-Boards)
+- [Inspect board worker results](Manual-Orchestrate-Agents)
+- [Run a plan with Orchestrate](Manual-Orchestrate-Boards)
 
 **Overview**
-- [Plugins](Manual-Plugins)
 - [Minnow manual](User-Manual)
 
 **Reference**
-- [Backup and restore](Manual-Reference-Backup-And-Restore)
-- [Where your data lives](Manual-Reference-Configuration)
-- [Glossary](Manual-Reference-Glossary)
+- [Back up and restore a Minnow profile](Manual-Reference-Backup-And-Restore)
+- [Find your profile and project files](Manual-Reference-Configuration)
+- [Terms you see in Minnow](Manual-Reference-Glossary)
 - [Keyboard shortcuts](Manual-Reference-Keyboard-Shortcuts)
-- [Privacy and security](Manual-Reference-Privacy-And-Security)
+- [Check where your data goes](Manual-Reference-Privacy-And-Security)
 - [Roadmap](Manual-Reference-Roadmap)
-- [Troubleshooting](Manual-Reference-Troubleshooting)
-- [Wiki and Brain](Manual-Reference-Wiki-And-Brain)
+- [Troubleshoot Minnow](Manual-Reference-Troubleshooting)
+- [Look up Minnow help or project knowledge](Manual-Reference-Wiki-And-Brain)
