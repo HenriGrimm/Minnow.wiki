@@ -91,12 +91,13 @@
 - [Make and review your first change](Manual-Get-Started-First-Chat)
 - [Install and open a workspace](Manual-Get-Started-Install)
 
+**Overview**
+- [Keyboard shortcuts](Manual-Keyboard-Shortcuts)
+- [Minnow manual](User-Manual)
+
 **Orchestrate**
 - [Inspect board worker results](Manual-Orchestrate-Agents)
 - [Run a plan with Orchestrate](Manual-Orchestrate-Boards)
-
-**Overview**
-- [Minnow manual](User-Manual)
 
 **Reference**
 - [Back up and restore a Minnow profile](Manual-Reference-Backup-And-Restore)
