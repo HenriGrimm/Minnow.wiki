@@ -76,6 +76,7 @@
 **Core concepts**
 - [Give Minnow the context it needs](Manual-Concepts-Context-And-Memory)
 - [Choose where to work](Manual-Concepts-How-Minnow-Works)
+- [Workspaces with several repositories](Manual-Concepts-Multi-Repo-Workspaces)
 - [Tools and permissions](Manual-Concepts-Tools-And-Permissions)
 
 **Extend Minnow**

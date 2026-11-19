@@ -13,6 +13,7 @@
 | Find a thread, file, command, or setting | [Find your way around Minnow](Manual-Apps-Overview) |
 | Edit a file, run a check, or open a local preview | [Work in Code](Manual-Apps-Code) |
 | Inspect a diff and commit my changes | [Source Control](Manual-Apps-Code#source-control-center) |
+| Work on a frontend and a backend repository together | [Workspaces with several repositories](Manual-Concepts-Multi-Repo-Workspaces) |
 | Choose what an agent can do or answer an approval | [Tools and permissions](Manual-Concepts-Tools-And-Permissions) |
 | Give an agent more context, steer it, or recover a turn | [Work in a thread](Manual-Chat-Chatting) |
 | Capture a bug and give it to an agent | [Issues](Manual-Apps-Issues) |
