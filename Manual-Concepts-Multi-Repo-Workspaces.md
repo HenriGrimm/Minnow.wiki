@@ -2,7 +2,7 @@
 
 Some projects live in more than one git repository — a `frontend/` and a `backend/`, say, each with its own GitHub remote. You can open the folder that holds them as one Minnow workspace. The editor, file tree, terminal and chat see the whole folder, so one agent can change both sides of a feature, while git work stays per repository.
 
-Minnow searches the workspace folder and its subfolders for repositories. Folders such as `node_modules`, `dist` and hidden folders are skipped.
+Minnow searches the workspace folder and its subfolders for repositories. Folders such as `node_modules`, `dist` and hidden folders are skipped. Inside a Git repository, nested checkouts that it ignores or tracks as submodules are not treated as separate workspace repositories, so their GitHub issues are not imported.
 
 ## Source Control
 
@@ -32,10 +32,11 @@ Use **Import from GitHub** in the Issues header to bring open and closed issues 
 
 Minnow displays one level of sub-issues. When a GitHub issue’s parent is itself a sub-issue, the imported card can appear as a top-level issue. Minnow preserves its GitHub parent when syncing other edits.
 
-With GitHub sync on, each issue syncs with its own repository:
+With GitHub sync on, an issue syncs with each repository it targets:
 
-- A linked issue keeps syncing with the repository it was linked to.
-- A new issue is published to the one repository it targets. An issue that targets no repository, or several, is held back with **Choose a repo for this issue before publishing it to GitHub.** Set its Repositories row and sync again.
+- Minnow keeps one local card and creates one GitHub issue in each targeted repository. Existing GitHub links remain linked when you change the targets. Retrying after a partial failure reuses copies already linked.
+- An unlinked issue with no target publishes to the Git repository at the workspace folder, if there is one. If the folder has no repository of its own, Minnow uses the only child repository or asks you to choose under **Repositories** when there are several.
+- To delete the GitHub copies of a multi-repo card, delete them individually on GitHub. You can delete the local card without deleting its GitHub copies.
 
 ## Isolated chats
 

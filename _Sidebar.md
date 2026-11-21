@@ -19,6 +19,7 @@
 - [Chat scrolling](Contributor-Chat-Scroll)
 - [Ordinary server execution: admission and rollout evidence](Contributor-Chat-Server-Execution-Rollout)
 - [Command reference](Contributor-Commands)
+- [Minnow cleanup audit — 2026-11-20](Contributor-Minnow-Cleanup-Audit)
 - [Orchestrator V2 board testing](Contributor-Orchestrate-Board-Testing)
 - [Contributing to Minnow](Contributor)
 - [Remote devices](Contributor-Remote-Devices)
@@ -60,7 +61,7 @@
 - [GitHub Wiki publishing](Maintainer-Wiki-Publishing)
 
 **Apps**
-- [Save and find project knowledge in Brain](Manual-Apps-Brain)
+- [Review what agents remember in Brain](Manual-Apps-Brain)
 - [Edit, run, and review in Code](Manual-Apps-Code)
 - [Capture, assign, and review issues](Manual-Apps-Issues)
 - [Manage models, routing, and usage](Manual-Apps-Models)
