@@ -7,7 +7,6 @@ Stable paths for the **GitHub Wiki** and repository links. End users should open
 | Orientation | [manual/concepts/how-minnow-works.md](Manual-Concepts-How-Minnow-Works) | [contributor/architecture.md](Contributor-Architecture) |
 | Apps | [manual/apps/](Manual-Apps-Overview) | [contributor/apps-and-routes.md](Contributor-Apps-And-Routes) |
 | Tools and permissions | [manual/concepts/tools-and-permissions.md](Manual-Concepts-Tools-And-Permissions) | [context.md](Developer-Reference) |
-| Orchestrate | [manual/orchestrate/boards.md](Manual-Orchestrate-Boards) | [contributor/orchestrate-board-testing.md](Contributor-Orchestrate-Board-Testing) |
 | Configuration | [manual/reference/configuration.md](Manual-Reference-Configuration) | [maintainer/settings-reference.md](Maintainer-Settings-Reference) |
 | Security | [manual/reference/privacy-and-security.md](Manual-Reference-Privacy-And-Security) | [context.md](Developer-Reference) |
 | Phone access | [manual/extend/companion.md](Manual-Extend-Companion) | [contributor/remote-devices.md](Contributor-Remote-Devices) |
@@ -20,4 +19,4 @@ Stable paths for the **GitHub Wiki** and repository links. End users should open
 ## Redirect stubs in this folder
 
 - [apps.md](Guides-Apps), [configuration.md](Guides-Configuration), [troubleshooting.md](Guides-Troubleshooting), [wiki.md](Guides-Wiki), [keyboard-shortcuts.md](Guides-Keyboard-Shortcuts)
-- [setup.md](Guides-Setup), [commands.md](Guides-Commands), [architecture.md](Guides-Architecture), [orchestrate-board-testing.md](Guides-Orchestrate-Board-Testing), [accessibility-audit.md](Guides-Accessibility-Audit), [lan-companion.md](Guides-Lan-Companion) → **contributor/remote-devices.md**
+- [setup.md](Guides-Setup), [commands.md](Guides-Commands), [architecture.md](Guides-Architecture), [accessibility-audit.md](Guides-Accessibility-Audit), [lan-companion.md](Guides-Lan-Companion) → **contributor/remote-devices.md**

@@ -20,7 +20,6 @@
 - [Ordinary server execution: admission and rollout evidence](Contributor-Chat-Server-Execution-Rollout)
 - [Command reference](Contributor-Commands)
 - [Minnow cleanup audit — 2026-11-20](Contributor-Minnow-Cleanup-Audit)
-- [Orchestrator V2 board testing](Contributor-Orchestrate-Board-Testing)
 - [Contributing to Minnow](Contributor)
 - [Remote devices](Contributor-Remote-Devices)
 - [Setup from source](Contributor-Setup-From-Source)
@@ -46,7 +45,6 @@
 - [Keyboard shortcuts](Guides-Keyboard-Shortcuts)
 - [LAN companion](Guides-Lan-Companion)
 - [Model bench: Flip Match v1](Guides-Model-Bench-Flip-Match-V1)
-- [Orchestrate board testing](Guides-Orchestrate-Board-Testing)
 - [Minnow guides](Guides)
 - [Test a Minnow release](Guides-Release-E2e-Testing)
 - [Setup guide](Guides-Setup)
@@ -71,6 +69,7 @@
 
 **Chat**
 - [Work in a thread](Manual-Chat-Chatting)
+- [Build a plan unattended with /factory](Manual-Chat-Factory)
 - [Follow delegated work in agent conversations](Manual-Chat-Persistent-Agent-Chats)
 - [Use skills and slash commands](Manual-Chat-Skills-And-Commands)
 
@@ -96,10 +95,6 @@
 **Overview**
 - [Keyboard shortcuts](Manual-Keyboard-Shortcuts)
 - [Minnow manual](User-Manual)
-
-**Orchestrate**
-- [Inspect board worker results](Manual-Orchestrate-Agents)
-- [Run a plan with Orchestrate](Manual-Orchestrate-Boards)
 
 **Reference**
 - [Back up and restore a Minnow profile](Manual-Reference-Backup-And-Restore)

@@ -138,6 +138,5 @@ A bare request without the header returns `401 Unauthorized` — that is the gat
 
 - [commands.md](Contributor-Commands) — scripts, tests, env vars
 - [architecture.md](Contributor-Architecture) — three-process map
-- [orchestrate-board-testing.md](Contributor-Orchestrate-Board-Testing) — board test harness
 - [`../manual/reference/configuration.md`](Manual-Reference-Configuration) — `~/.minnow` layout
 - [tool authoring](Plugins-Tool-Authoring), [agent packs](Agent-Packs)

@@ -17,7 +17,7 @@
 | Choose what an agent can do or answer an approval | [Tools and permissions](Manual-Concepts-Tools-And-Permissions) |
 | Give an agent more context, steer it, or recover a turn | [Work in a thread](Manual-Chat-Chatting) |
 | Capture a bug and give it to an agent | [Issues](Manual-Apps-Issues) |
-| Check delegated work or run a plan in worktrees | [Agent conversations](Manual-Chat-Persistent-Agent-Chats) · [Orchestrate](Manual-Orchestrate-Boards) |
+| Check delegated work or build a plan unattended | [Agent conversations](Manual-Chat-Persistent-Agent-Chats) · [Factory](Manual-Chat-Factory) |
 | Save a project decision or find it again | [Brain](Manual-Apps-Brain) |
 | Run a recurring check while Minnow is running | [Automations](Manual-Apps-Scheduler) |
 | Use the same thread on my phone | [Connect a device](Manual-Extend-Companion) |
