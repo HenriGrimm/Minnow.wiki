@@ -69,7 +69,7 @@
 
 **Chat**
 - [Work in a thread](Manual-Chat-Chatting)
-- [Build a plan unattended with /factory](Manual-Chat-Factory)
+- [Build a plan with /factory](Manual-Chat-Factory)
 - [Follow delegated work in agent conversations](Manual-Chat-Persistent-Agent-Chats)
 - [Use skills and slash commands](Manual-Chat-Skills-And-Commands)
 
