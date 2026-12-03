@@ -2,6 +2,8 @@
 
 Start in an open workspace and choose a thread or **New thread**. The thread header opens the side and bottom panels. Use **+** in an open panel to add another surface. See [Workspace navigation](Manual-Apps-Overview) for the launcher and thread card.
 
+In desktop Code, opening a surface in a new thread keeps that thread in the sidebar, even before you send a message. When you return to it, its open tabs and panel layout are restored.
+
 Drop a file, editor selection, editor or preview tab, or an existing thread onto **New thread** to open a fresh composer with that item already added. Nothing is sent until you send the message.
 
 ### Ask the agent to open another thread
@@ -60,6 +62,8 @@ Open **Diff → History** to follow commits through forks and merges. Use **Hist
 Open **Source Control** from the workspace sidebar. The header shows the workspace, the selected repository in a multi-repo workspace, the checkout, and its current branch. **Changes** shows staged and unstaged files in that checkout. Open a diff, stage the intended files, enter a message, and select **Commit**. With an empty staged list, **Commit all files** stages and commits the changes in the selected repository. Check the branch before pushing.
 
 Use **History** to find the commit that introduced a change. Use **Branches** or **Worktrees** to inspect or switch checkouts. A worktree has its own files and branch, so look for uncommitted changes there before removing it.
+
+**Branches** shows local branches and fetched remote branches in one tree. A local branch with a matching remote has a **remote** badge; hover over the badge to see the matching refs. Branches marked **No local copy** offer **Check out locally**. Deleting a local branch keeps its remote copies; use the row’s remote actions to delete a specific copy from the server.
 
 When **Pull** finds new commits on both branches and Git has no pull strategy configured, Minnow offers **Merge once**, **Rebase once**, or **Cancel**. Merging preserves existing commit IDs; rebasing replays your local commits with new IDs. The choice does not change your Git settings. If Git is configured for fast-forward-only pulls, Minnow respects that setting.
 
