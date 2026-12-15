@@ -78,6 +78,7 @@
 - [Choose where to work](Manual-Concepts-How-Minnow-Works)
 - [Workspaces with several repositories](Manual-Concepts-Multi-Repo-Workspaces)
 - [Tools and permissions](Manual-Concepts-Tools-And-Permissions)
+- [Workspaces with several folders](Manual-Concepts-Workspace-Folders)
 
 **Extend Minnow**
 - [Continue a thread on your phone](Manual-Extend-Companion)
