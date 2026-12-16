@@ -14,4 +14,4 @@ Open **Settings** from the command palette. Search by the control name or what y
 | Back up your data or change filesystem access | **Data and privacy → Backups** or **Access** |
 | Inspect a failure or copy a report | **About → Health and diagnostics** |
 
-Open [Models](Manual-Apps-Models) to configure providers, model routing, and voice. For tool approvals, use the [composer permission control](Manual-Concepts-Tools-And-Permissions).
+Open [Models](Manual-Apps-Models) to configure providers and model routing. Dictation, read aloud, and the microphone and speaker are under **General → Voice** ([voice](Manual-Extend-Voice)). For tool approvals, use the [composer permission control](Manual-Concepts-Tools-And-Permissions).
