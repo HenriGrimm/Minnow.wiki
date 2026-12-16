@@ -68,9 +68,10 @@
 - [Find and change a setting](Manual-Apps-Settings)
 
 **Chat**
-- [Work in a thread](Manual-Chat-Chatting)
+- [Work in a chat](Manual-Chat-Chatting)
 - [Build a plan with /factory](Manual-Chat-Factory)
 - [Follow delegated work in agent conversations](Manual-Chat-Persistent-Agent-Chats)
+- [Show the agent your screen](Manual-Chat-Screen-Recordings)
 - [Use skills and slash commands](Manual-Chat-Skills-And-Commands)
 
 **Core concepts**
@@ -81,7 +82,7 @@
 - [Workspaces with several folders](Manual-Concepts-Workspace-Folders)
 
 **Extend Minnow**
-- [Continue a thread on your phone](Manual-Extend-Companion)
+- [Continue a chat on your phone](Manual-Extend-Companion)
 - [Connect tools to a workspace](Manual-Extend-Integrations)
 - [Connect other agents to Minnow](Manual-Extend-Mcp-Hub)
 - [Dictate prompts and read replies aloud](Manual-Extend-Voice)
@@ -94,7 +95,6 @@
 - [Install and open a workspace](Manual-Get-Started-Install)
 
 **Overview**
-- [Keyboard shortcuts](Manual-Keyboard-Shortcuts)
 - [Minnow manual](User-Manual)
 
 **Reference**

@@ -30,13 +30,13 @@ Config lives in `config.json` → `server.remote = { lan: { enabled, port }, any
 | Path | API | Notes |
 |------|-----|-------|
 | QR | Host `POST /api/auth/connect-sessions` → phone `POST /api/auth/claim { ticket }` | 128-bit single-use ticket in the URL fragment (`/connect#t=…`), 10 min TTL. The host polls `GET /api/auth/connect-sessions/:id`. |
-| Code | `POST /api/auth/claim { code }` | 6 digits, **home network only**. Throttled per source. |
+| Code | `POST /api/auth/claim { code }` | 6 digits, **home network only**, valid 5 min. Only the newest connect session's code is live. Code guesses share one budget whatever their source address ([`pairing.js`](https://github.com/HenriGrimm/Minnow/blob/main/server/auth/pairing.js)): every wrong code backs all code entry off (1 s doubling to 30 s, `429` + `Retry-After`), 10 wrong codes burn every live code, and 2 burns within an hour lock code entry for 15 min (`code_entry_locked`). QR tickets are unaffected. The host sheet reads `codeStatus` (`active`/`expired`/`burned`/`replaced`/`used`) from the status poll and offers **Make a new code**. |
 | Request access | Phone `POST /api/auth/requests` → host `GET /api/auth/requests`, `POST …/:id/approve|deny` → phone polls `GET /api/auth/requests/:id` (`X-Minnow-Request-Secret`) | 4-digit verify number, 3 min TTL, at most 5 pending. Approve can attach to an existing device. On `funnel`, accepted only while a pairing window is open (10 min after a connect session is opened). |
 | Home Screen | HTML for a signed-in device points `<link rel="manifest">` at `/api/auth/manifest?handoff=<t>`; `start_url` is `/?handoff=<t>` | Install tickets last 7 days and are persisted as hashes in `auth/handoff.json`, surviving restarts. The navigation exchanges the ticket server-side (`303`). A used ticket with a valid cookie redirects silently, because iOS relaunches `start_url` every time. |
 | Move | Device `POST /api/auth/handoff { purpose: 'move' }` → navigate to `<anywhere>/?handoff=<t>` | 10 min TTL. Adds an `other-origin` credential to the same device. |
 | Disconnect | Device `DELETE /api/auth/session` | Revokes credentials for the authenticated device and clears its cookie. Device management for any other device remains host-only. |
 
-Unauthenticated routes are exactly `host-info`, `claim`, `requests` (POST), `requests/:id` (GET) and `manifest` ([`auth-middleware.js`](https://github.com/HenriGrimm/Minnow/blob/main/server/runtime/auth-middleware.js) `isPairingBootstrapRoute`). `funnel` ingress adds a global budget of 30 bootstrap attempts per minute, and `host-info` hides the computer name unless a pairing window is open. Responses on remote ingress carry `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and HSTS on HTTPS.
+Unauthenticated routes are exactly `host-info`, `claim`, `requests` (POST), `requests/:id` (GET), `manifest`, and `host-launch` (POST, which answers only on `loopback` ingress from the same origin) ([`auth-middleware.js`](https://github.com/HenriGrimm/Minnow/blob/main/server/runtime/auth-middleware.js) `isPairingBootstrapRoute`). `funnel` ingress adds a global budget of 30 bootstrap attempts per minute, and `host-info` hides the computer name unless a pairing window is open. Responses on remote ingress carry `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and HSTS on HTTPS.
 
 ## Built-in Tailscale
 
@@ -56,6 +56,8 @@ The binary is located from `MINNOW_TAILNET_BIN`, then packaged `resources/bin/`,
 ## Phone client
 
 [`src/companion/bootstrap.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/companion/bootstrap.ts) runs before normal boot on any page without the host token:
+
+- A page on a loopback address is the desktop, never a phone: it trades a `#launch=` ticket from the browser launch file (or reuses this tab's earlier trade) for the host token, and otherwise shows **Open Minnow from the app**. The server injects the host token only into page loads that already carry it (the Electron shell's own navigations), so no phone flow ever runs there.
 
 - `/connect#t=…` → the connect screen (one button).
 - Otherwise it waits for `GET /api/auth/session`. A `401` + marker shows **Disconnected** if this browser was connected before, else **Connect this device** (Scan QR where the browser has `BarcodeDetector` and a secure context, Request access, code entry on the home network).
