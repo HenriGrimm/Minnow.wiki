@@ -20,6 +20,7 @@
 | Show the agent my screen while I talk | [Screen recordings](Manual-Chat-Screen-Recordings) |
 | Capture a bug and give it to an agent | [Issues](Manual-Apps-Issues) |
 | Check delegated work or build a plan unattended | [Agent conversations](Manual-Chat-Persistent-Agent-Chats) · [Factory](Manual-Chat-Factory) |
+| Hand a goal to one chat that runs the others | [Workspace Lead](Manual-Chat-Workspace-Lead) |
 | Save a project decision or find it again | [Brain](Manual-Apps-Brain) |
 | Run a recurring check while Minnow is running | [Automations](Manual-Apps-Scheduler) |
 | Use the same chat on my phone | [Connect a device](Manual-Extend-Companion) |

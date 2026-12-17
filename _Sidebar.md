@@ -73,6 +73,7 @@
 - [Follow delegated work in agent conversations](Manual-Chat-Persistent-Agent-Chats)
 - [Show the agent your screen](Manual-Chat-Screen-Recordings)
 - [Use skills and slash commands](Manual-Chat-Skills-And-Commands)
+- [Hand work to the workspace Lead](Manual-Chat-Workspace-Lead)
 
 **Core concepts**
 - [Give Minnow the context it needs](Manual-Concepts-Context-And-Memory)
