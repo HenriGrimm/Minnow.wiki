@@ -19,6 +19,7 @@
 - [Chat scrolling](Contributor-Chat-Scroll)
 - [Ordinary server execution: admission and rollout evidence](Contributor-Chat-Server-Execution-Rollout)
 - [Command reference](Contributor-Commands)
+- [Local inference: selection, lifecycle and verification](Contributor-Local-Inference)
 - [Minnow cleanup audit — 2026-11-20](Contributor-Minnow-Cleanup-Audit)
 - [Contributing to Minnow](Contributor)
 - [Remote devices](Contributor-Remote-Devices)
