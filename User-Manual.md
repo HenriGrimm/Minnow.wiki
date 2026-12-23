@@ -24,6 +24,7 @@
 | Save a project decision or find it again | [Brain](Manual-Apps-Brain) |
 | Run a recurring check while Minnow is running | [Automations](Manual-Apps-Scheduler) |
 | Use the same chat on my phone | [Connect a device](Manual-Extend-Companion) |
+| Use Minnow on my other computers, or on a server | [Use several computers](Manual-Extend-Computers) |
 | Move my Minnow profile to another computer | [Backup and restore](Manual-Reference-Backup-And-Restore) |
 | Fix a missing model, stalled chat, or broken preview | [Troubleshooting](Manual-Reference-Troubleshooting) |
 

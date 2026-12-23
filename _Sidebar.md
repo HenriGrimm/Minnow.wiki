@@ -84,6 +84,7 @@
 
 **Extend Minnow**
 - [Continue a chat on your phone](Manual-Extend-Companion)
+- [Use several computers](Manual-Extend-Computers)
 - [Connect tools to a workspace](Manual-Extend-Integrations)
 - [Connect other agents to Minnow](Manual-Extend-Mcp-Hub)
 - [Dictate prompts and read replies aloud](Manual-Extend-Voice)
