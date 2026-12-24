@@ -23,6 +23,6 @@ In Minnow, search for **Open Minnow wiki** in the command palette to open the ma
 
 ## Maintain the project
 
-- [Maintainer guide](https://github.com/HenriGrimm/Minnow/blob/main/documentation/maintainer/), [release process](Maintainer-Releasing), and [release notes](https://github.com/HenriGrimm/Minnow/blob/main/documentation/releases/)
+- [Maintainer guide](https://github.com/HenriGrimm/Minnow/blob/main/documentation/maintainer/), [release process](Maintainer-Releasing), and [release notes](https://github.com/HenriGrimm/Minnow/blob/main/documentation/releases/README.md)
 - [Wiki publishing](Maintainer-Wiki-Publishing) and [README screenshots](https://github.com/HenriGrimm/Minnow/blob/main/documentation/images/README.md)
-- [Roadmap](Roadmap), [implementation plans](https://github.com/HenriGrimm/Minnow/blob/main/documentation/plans/), and [archive](https://github.com/HenriGrimm/Minnow/blob/main/documentation/archive/)
+- [Roadmap](Roadmap), [implementation plans](https://github.com/HenriGrimm/Minnow/blob/main/documentation/plans/), and [historical records](https://github.com/HenriGrimm/Minnow/blob/main/documentation/archive/README.md)

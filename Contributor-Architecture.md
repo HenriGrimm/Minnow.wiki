@@ -41,7 +41,7 @@ No UI framework — direct TypeScript + DOM with CSS tokens. Boot order in [`src
 
 - **`src/os/`** — workspace gate, routes, app registry, and the workspace sidebar and app stage. Code side and bottom panels live in `src/ui/surfaces/`.
 - **`src/chat/`** — chat orchestration, workflow skill clamps, and prompt composition (`prompts/`).
-- **`src/tools/`** — the tool catalog ([`definitions.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/tools/definitions.ts); counts and release states in the [generated inventory](Contributor-Architecture-Inventory)), executors, and permission gating. Product chat send is [`runChatTurn`](https://github.com/HenriGrimm/Minnow/blob/main/src/chat/run-turn-chat.ts) around [`runTurn()`](https://github.com/HenriGrimm/Minnow/blob/main/server/runner/run-turn.js) — not a client copy of the stream/tool loop.
+- **`src/tools/`** — the tool catalog ([`definitions.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/tools/definitions.ts); counts and release states in the [generated inventory](Contributor-Architecture-Inventory)), executors, and permission gating. Product chats use the [server chat service](https://github.com/HenriGrimm/Minnow/blob/main/server/chats/service.js) and [turn runner](https://github.com/HenriGrimm/Minnow/blob/main/server/runner/turn-runner.js).
 - **`src/agents/`** — sub-agent runner/controller, work agents, sampler resolution, UI Designer.
 - **`src/api/`** — provider/model fetching, SSE parsing (`sse-parse.ts`), generations client.
 - **Feature modules** — `models/`, `research/`, `scheduler/`, `voice/`, `memory/`, `notifications/`, `webhooks/`, `oauth/`, `lsp/`, `mcp/`, `skills/`, plus `compare/` and `benchmark/` for release-gated apps.

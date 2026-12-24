@@ -58,7 +58,7 @@ Semantic chip letters: **c** = accent, **g** = success, **y** = warning, **r** =
 | Class | File | Use |
 |-------|------|-----|
 | `.mn-toast` + `--success` / `--error` | [`toast.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/toast.css) | Ephemeral notifications ([`toast.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/toast.ts)) |
-| `.memory-saved-toast` | [`memory-saved-toast.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/memory-saved-toast.css) | Queued memory confirmation with reject/open actions and expiry progress ([`memory-saved-toast.ts`](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/memory-saved-toast.ts)) |
+| Memory confirmation | [Shared notifications](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/toast.ts) | [Memory actions and expiry](https://github.com/HenriGrimm/Minnow/blob/main/src/ui/memory-saved-toast.ts) |
 | `.visually-hidden` | [`global.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/global.css) | Screen-reader-only |
 | `.icon-svg` | [`global.css`](https://github.com/HenriGrimm/Minnow/blob/main/src/styles/global.css) | 18px stroke icons |
 
